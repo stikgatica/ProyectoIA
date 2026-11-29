@@ -27,9 +27,11 @@ EVIDENCIAS = {
         "que permita demostrar al menos 3 incumplimientos."
     ),
     "dataset_grande_y_de_calidad": (
-        "El laboratorio de tuning tiene 8 ejemplos etiquetados de errores de una API, "
-        "no 200 ejemplos específicos de SIGRA. Tampoco existe una revisión aleatoria "
-        "documentada de 20 etiquetas de un conjunto de ese tamaño."
+        "Preparé y validé 12 ejemplos de clasificación para SIGRA, "
+        "distribuidos en tres categorías con cuatro ejemplos cada una. "
+        "Es una práctica del Bloque 29, no un conjunto de 200 ejemplos "
+        "específicos y revisados para justificar un entrenamiento. "
+        "No he entrenado un modelo."
     ),
     "presupuesto_limitado_o_iterar_rapido": (
         "Para la próxima etapa del prototipo establezco como requisito revisar "
