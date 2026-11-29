@@ -8,7 +8,7 @@ Apliqué los cinco criterios al estado actual de ProyectoIA:
 
 - **informacion_cambia_seguido: False.** No he reunido un historial de actualizaciones que demuestre cambios mensuales en las fuentes curriculares durante los últimos tres meses. Por ello, no considero acreditado este criterio.
 - **problema_de_formato_o_tono: False.** Dispongo de 20 respuestas evaluadas en SIGRA, pero la evaluación registrada se concentró en coincidencia textual y corrección matemática. No existe una revisión de 20 casos con criterios fijos de tono y formato que permita demostrar al menos 3 incumplimientos.
-- **dataset_grande_y_de_calidad: False.** El laboratorio de tuning tiene 8 ejemplos etiquetados de errores de una API, no 200 ejemplos específicos de SIGRA. Tampoco existe una revisión aleatoria documentada de 20 etiquetas de un conjunto de ese tamaño.
+- **dataset_grande_y_de_calidad: False.** Preparé y validé 12 ejemplos de clasificación para SIGRA, distribuidos en tres categorías con cuatro ejemplos cada una. Esto sirve como práctica del Bloque 29, pero no constituye un conjunto de 200 ejemplos específicos y revisados para justificar un entrenamiento. No he entrenado un modelo.
 - **presupuesto_limitado_o_iterar_rapido: True.** Para la próxima etapa del prototipo establezco como requisito revisar el efecto de un cambio en menos de un día, sin requerir un nuevo entrenamiento.
 - **necesita_multiples_variantes: False.** El diseño contempla una misma arquitectura de SIGRA para los 8 niveles, con actividades y fuentes diferenciadas por curso, no modelos separados.
 

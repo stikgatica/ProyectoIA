@@ -1,54 +1,88 @@
 # Proyecto Gradual de Stik Gatica — Especialización en Desarrollo con IA Generativa (Accenture)
 
-Esta es la estructura base que vas a usar como punto de partida para tu proyecto en este programa. Es la misma estructura que vas a ir ampliando bloque a bloque, hasta llegar a la aplicación completa que entregas en el Gate 3.
+Este repositorio reúne los componentes que he desarrollado durante el curso. Comencé con un cliente de modelos de lenguaje en el Gate 1 y luego incorporé recuperación de documentos, evaluación, registros y supervisión para el Gate 2 de SIGRA.
 
-## Cómo empezar
+Si desea ejecutar **Gate 2**, siga la sección «Cómo instalar y ejecutar SIGRA para Gate 2». La sección de Gate 1 conserva las instrucciones y registros de esa etapa.
 
-1. Abre el terminal `Gitbash` en `VS Studio Code` y dirígete a la carpeta donde quieres guardar el proyecto utilizando `cd NombreCarpetaInstalación`
-2. Clona este repositorio utilizando el comando `git clone https://github.com/stikgatica/ProyectoIA.git`
-4. Entra en la carpeta del proyecto utilizando `cd ProyectoIA`
-5. Abre el proyecto en Visual Studio Code utilizando `code .`
-6. Abre nuevamente en esa ventana del proyecto el terminal y crea tu entorno virtual de Python utilizando `py -m venv .venv`
-7. Activa el entorno virtual utilizando `source .venv/Scripts/activate`
-8. Instala las dependencias utilizando `python -m pip install -r requirements.txt`
-9. Crea tu archivo `.env` a partir del archivo `.env.example` utilizando el comando `cp .env.example .env`
-10. Abre el archivo `.env` que acabas de crear y agrega tu clave `GEMINI_API_KEY`, recuerda guardar los cambios `CTRL + S` .
-11. Para ejecutar las pruebas de la aplicación, utiliza el comando `python src/consumir_gemini.py` o `python src/consistencia.py`
+## Cómo empezar: Gate 1
 
+1. Abra el terminal Git Bash en Visual Studio Code y diríjase a la carpeta donde desea guardar el proyecto.
+2. Clone este repositorio con `git clone https://github.com/stikgatica/ProyectoIA.git`.
+3. Entre en la carpeta con `cd ProyectoIA`.
+4. Abra el proyecto en Visual Studio Code con `code .`.
+5. En el terminal del proyecto, cree el entorno virtual con `py -m venv .venv`.
+6. Active el entorno con `source .venv/Scripts/activate`.
+7. Para reproducir la etapa inicial del proyecto, instale sus dependencias con `python -m pip install -r requirements.txt`.
+8. Si todavía no existe `.env`, créelo con `test -f .env || cp .env.example .env`.
+9. Abra `.env` en Visual Studio Code, agregue su propia `GEMINI_API_KEY` y guarde el archivo. No suba la clave al repositorio.
+10. Puede ejecutar los ejemplos de esta etapa con `python src/consumir_gemini.py` o `python src/consistencia.py`.
+
+## Cómo instalar y ejecutar SIGRA para Gate 2
+
+1. Abra el terminal `Git Bash` en Visual Studio Code y diríjase a la carpeta donde desea guardar el proyecto.
+2. Clone el repositorio utilizando `git clone https://github.com/stikgatica/ProyectoIA.git`.
+3. Entre en la carpeta del proyecto utilizando `cd ProyectoIA`.
+4. Abra el proyecto en Visual Studio Code utilizando `code .`.
+5. Cree el entorno virtual de Python utilizando `py -m venv .venv`.
+6. Active el entorno virtual utilizando `source .venv/Scripts/activate`.
+7. Instale las dependencias de esta etapa utilizando `python -m pip install -r requirements_practicas_sigra.txt`. Para Gate 2 utilice este archivo; `requirements.txt` corresponde a la etapa inicial del proyecto y contiene otra versión de `google-genai`.
+8. Si todavía no existe el archivo `.env`, créelo utilizando `test -f .env || cp .env.example .env`. Abra el archivo en Visual Studio Code, agregue su clave `GEMINI_API_KEY` y guarde los cambios. No suba `.env` a GitHub.
+9. Indexe los textos de práctica de SIGRA utilizando `python -m src.gate2_sigra indexar`.
+10. Ejecute nuevamente `python -m src.gate2_sigra indexar` para comprobar que el índice se reutiliza sin agregar fragmentos duplicados.
+11. Mida la precisión y la exhaustividad de la recuperación utilizando `python -m src.gate2_sigra evaluar --k 1`.
+12. Realice una consulta completa utilizando `python -m src.gate2_sigra consultar --pregunta "¿Cómo obtengo una fracción equivalente?" --k 3`. Revise que la respuesta incluya citas y muestre sus fuentes, tokens, latencia y `trace_id`.
+13. Ejecute las pruebas automatizadas utilizando `python -m pytest -q tests`.
+14. Compruebe las versiones del prompt utilizando `python registro_prompts.py`, la pausa y reanudación de la supervisión humana utilizando `python grafo_supervision.py`, y los riesgos utilizando `python matriz_riesgos.py`.
+15. Registre los resultados que obtuvo realmente en `docs/evidencia_gate2.md`. El corpus utilizado en esta demostración es material de práctica; no corresponde a documentos curriculares oficiales.
+
+## Alcance y evidencias del Gate 2
+
+- El corpus ubicado en `data/sigra/corpus_practica/` contiene textos didácticos de prueba. No es un conjunto completo de documentos curriculares oficiales.
+- `src/gate2_sigra.py` integra la indexación incremental, la recuperación, el filtro de documentos sospechosos, la generación con fuentes y los registros de una consulta.
+- `src/logging_rag_sigra.py` registra eventos y consumo sin escribir las preguntas ni las respuestas completas en el archivo de log del servicio Gate 2.
+- `decision_personalizacion.md` explica por qué elijo RAG para esta etapa y compara esa opción con fine-tuning y PEFT.
+- `registro_prompts.py`, `grafo_supervision.py` y `matriz_riesgos.py` documentan versiones, supervisión y riesgos.
+- `docs/evidencia_gate2.md` contiene los resultados observados de las ejecuciones. Complete sus campos con valores reales antes de entregar.
+
+El archivo `gate2_sigra_local.jsonl` es un registro local de la ejecución y está excluido de Git. No incluya datos personales de estudiantes en las preguntas de demostración.
+
+El costo mostrado por el programa es una **estimación**, no un cobro facturado. Para calcularlo debe verificar las tarifas vigentes de los modelos utilizados y configurar localmente en `.env` los valores por millón de tokens de `SIGRA_EMBED_USD_M`, `SIGRA_INPUT_USD_M` y `SIGRA_OUTPUT_USD_M`. Si faltan tarifas o datos de consumo, el programa indica que el costo no está disponible.
 
 ## Estructura de carpetas
 
-- `src/` : todo el código fuente de tu proyecto va aquí.
-- `docs/` : documentación técnica del proyecto (diagramas, decisiones de arquitectura, notas).
-- `tests/` : pruebas de tu código (las vas a usar más adelante en el programa, cuando el proyecto lo requiera).
-- `requirements.txt` : dependencias de Python de tu proyecto, para que cualquier otra persona pueda reconstruir tu entorno con un solo comando.
-- `.env.example` : plantilla de las variables de entorno que tu proyecto necesita, sin valores reales. Tu archivo `.env` real (con tus credenciales) nunca se commitea.
-- `.gitignore` : le dice a Git qué archivos y carpetas ignorar (entre ellos, tu entorno virtual y tu archivo `.env`).
+- `src/`: código fuente del proyecto y del servicio RAG.
+- `data/sigra/corpus_practica/`: textos demostrativos utilizados para comprobar el RAG.
+- `docs/`: documentación técnica y evidencias de ejecución.
+- `tests/`: pruebas automatizadas.
+- `requirements.txt`: dependencias de la etapa inicial.
+- `requirements_practicas_sigra.txt`: dependencias utilizadas para las prácticas de SIGRA y Gate 2.
+- `.env.example`: plantilla de variables de entorno sin claves reales.
+- `.gitignore`: archivos locales que no deben subirse, como `.env`, `.venv`, el índice generado y el log de Gate 2.
 
-## Reglas que se mantienen durante todo el programa
+## Reglas que mantengo durante el proyecto
 
-- Ningún secreto (contraseña, llave de API, token) va escrito directamente en el código ni en ningún archivo que se suba al repositorio.
-- Cada proyecto nuevo tiene su propio entorno virtual: no se comparten dependencias entre proyectos distintos.
-- Todo el trabajo que se entrega en este programa vive en un repositorio de GitHub, sin excepción.
+- No escribo contraseñas, claves API ni tokens en el código o en los archivos subidos a GitHub.
+- Uso un entorno virtual para instalar las dependencias del proyecto.
+- Distingo los textos demostrativos de las fuentes curriculares verificadas.
+- Registro los resultados observados y señalo cuando una prueba fue simulada.
 
-## Registro del ensayo de instalación limpia
- 
-- Fecha: 2026-10-24 18:30
-- Encontrado: Faltaba python-dotenv en requirements.txt
-- Corregido: agregado con 'pip freeze > requirements.txt' y commiteado
-- Resultado tras la corrección: Error API KEY not valid
+## Registro del ensayo de instalación limpia del Gate 1
 
-- Fecha: 2026-10-24 18:35
-- Encontrado: Faltaba renombre en .env.example a "GEMINI_API_KEY"
-- Corregido: renombrado donde se ingresa la key de Gemini
-- Resultado tras la corrección: Funciona con éxito
+- Fecha: 2026-10-24 18:30.
+- Encontrado: faltaba `python-dotenv` en `requirements.txt`.
+- Corregido: se agregó a las dependencias y se realizó el commit.
+- Resultado tras esa corrección: `Error API KEY not valid`.
 
-## Registro del ensayo de rate limit
- 
-- Fecha: 2026-10-26
-- Peticiones enviadas: 10
-- Petición donde apareció el primer 429: la número 4
-- Esperas observadas: 2.1s, 4.2s (backoff exponencial con jitter, correcto)
-- Costo total del ensayo: $0.00710
-- Resultado: todas las peticiones terminaron con éxito tras reintentar
+- Fecha: 2026-10-24 18:35.
+- Encontrado: faltaba usar el nombre `GEMINI_API_KEY` en `.env.example`.
+- Corregido: se ajustó el nombre de la variable.
+- Resultado tras esa corrección: la ejecución funcionó.
 
+## Registro del ensayo de rate limit del Gate 1
+
+- Fecha: 2026-10-26.
+- Peticiones enviadas: 10.
+- Primera respuesta 429: petición número 4.
+- Esperas observadas: 2.1 s y 4.2 s mediante backoff exponencial con jitter.
+- Costo total registrado en ese ensayo: $0.00710.
+- Resultado: las peticiones terminaron con éxito tras los reintentos.

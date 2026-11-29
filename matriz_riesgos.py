@@ -49,7 +49,7 @@ mis_riesgos = [
     {
         "riesgo": "El corpus cambia pero la consulta usa un índice antiguo",
         "probabilidad": 3, "impacto": 3,
-        "mitigacion": "El índice persistente se cuenta y se evita duplicar (Bloque 24); falta un proceso de actualización verificado.",
+        "mitigacion": "Verifiqué la actualización incremental de SIGRA: sin cambios no duplicó fragmentos; al añadir y retirar un documento temporal, el índice pasó de 5 a 6 y volvió a 5 (Gate 2).",
     },
     {
         "riesgo": "Ejemplos de clasificación insuficientes generalizan mal en un tuning futuro",
@@ -68,7 +68,7 @@ supervision_propuesta = {
     "Una respuesta cita fragmentos recuperados poco pertinentes":
         "Revisar una muestra de respuestas y sus citas antes de publicar una nueva configuración RAG.",
     "El corpus cambia pero la consulta usa un índice antiguo":
-        "Aprobar la publicación de un índice reconstruido después de comprobar fuentes y consultas.",
+        "Revisar las fuentes, los conteos y una consulta de prueba antes de publicar una actualización del índice.",
 }
 
 

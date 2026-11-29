@@ -73,7 +73,7 @@ if __name__ == "__main__":
     print("Huellas distintas:", anterior["huella"] != propuesta["huella"])
     print("Última registrada (propuesta):", registro.ultima("prompt_rag_sigra")["huella"])
     print("Prompt activo en el código:", anterior["huella"])
-    print("Prueba previa del prompt activo: simulada en Bloque 31; sin consumo real del modelo.")
+    print("Prompt activo: probado con simulación en Bloque 31 y usado en la consulta real documentada de Gate 2.")
     print("La propuesta aún no se ha probado con Gemini.")
     print("Diferencia entre versiones:")
     for linea in diff_prompts(anterior["texto"], propuesta["texto"]):
