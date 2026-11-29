@@ -1,0 +1,29 @@
+Descripción de SIGRA: propósito y funcionamiento del Sistema Inteligente de Generación de Rutas de Aprendizaje.
+
+
+
+Diagnóstico matemático: evaluación de conocimientos de 1° a 8° básico.
+
+
+
+Objetivos de Aprendizaje: relación con el currículum chileno.
+
+
+
+Detección de dificultades: identificación de errores y conocimientos previos.
+
+
+
+Rutas adaptativas: selección de actividades según resultados.
+
+
+
+Retroalimentación: orientación personalizada mediante inteligencia artificial.
+
+
+
+Supervisión docente: límites de autonomía y decisiones pedagógicas.
+
+
+
+Protección de datos: privacidad y uso responsable de información escolar.
