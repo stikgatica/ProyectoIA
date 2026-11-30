@@ -112,3 +112,13 @@ En `decision_personalizacion.md` mantengo la elección fundamentada de **RAG** f
 - El `README.md` incluye instrucciones para instalar las dependencias de Gate 2, indexar, evaluar, consultar y ejecutar las pruebas y el grafo.
 
 Las pruebas automatizadas no sustituyen la consulta real documentada arriba. Tampoco he demostrado todavía una instalación desde cero en otro equipo. Esta evidencia describe el corpus de práctica actual de SIGRA y no acredita cobertura curricular completa ni un despliegue para estudiantes.
+
+## 10. Ensayo de instalación limpia
+
+El 30 de noviembre de 2026 cloné el repositorio en una carpeta nueva, `ProyectoIA_Gate2_Limpio`, y seguí los pasos del README con un entorno virtual nuevo. Instalé las dependencias desde `requirements_practicas_sigra.txt` y configuré mi clave en un archivo `.env` local.
+
+La primera indexación informó `{'borrados': 0, 'agregados': 5, 'total': 5}`. Al repetirla, informó `{'borrados': 0, 'agregados': 0, 'total': 5}`, por lo que no duplicó fragmentos. La evaluación con `--k 1` recuperó la fuente esperada en las cinco preguntas; cada caso obtuvo precisión y exhaustividad de 1,0.
+
+Realicé una consulta real sobre fracciones equivalentes. SIGRA respondió con la cita `[1] fracciones.md`, informó 333 tokens de entrada, 25 de salida, 3543 ms de latencia y el identificador `trace-e9929993e774480cbea0eb737cec59b4`. El costo estimado apareció como «no disponible» porque en esta copia no configuré las tres tarifas opcionales; la consulta no fue simulada.
+
+Ejecuté `python -m pytest -q tests`: aprobaron 75 pruebas y aparecieron 18 avisos de deprecación de dependencias, sin fallos. `registro_prompts.py`, `grafo_supervision.py` y `matriz_riesgos.py` terminaron correctamente. El grafo mostró las rutas de aprobación y rechazo sin modificar el prompt activo.
