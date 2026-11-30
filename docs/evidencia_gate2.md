@@ -111,7 +111,7 @@ En `decision_personalizacion.md` mantengo la elección fundamentada de **RAG** f
 - `git diff --check` no mostró errores de formato; Git emitió avisos habituales de conversión LF/CRLF en Windows.
 - El `README.md` incluye instrucciones para instalar las dependencias de Gate 2, indexar, evaluar, consultar y ejecutar las pruebas y el grafo.
 
-Las pruebas automatizadas no sustituyen la consulta real documentada arriba. Tampoco he demostrado todavía una instalación desde cero en otro equipo. Esta evidencia describe el corpus de práctica actual de SIGRA y no acredita cobertura curricular completa ni un despliegue para estudiantes.
+Las pruebas automatizadas no sustituyen la consulta real documentada arriba. También realicé una instalación desde cero en otro equipo; los resultados están documentados en la sección 10. Esta evidencia describe el corpus de práctica actual de SIGRA y no acredita cobertura curricular completa ni un despliegue para estudiantes.
 
 ## 10. Ensayo de instalación limpia
 
