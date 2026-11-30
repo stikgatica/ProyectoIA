@@ -42,11 +42,11 @@ Si desea ejecutar **Gate 2**, siga la sección «Cómo instalar y ejecutar SIGRA
 - `src/logging_rag_sigra.py` registra eventos y consumo sin escribir las preguntas ni las respuestas completas en el archivo de log del servicio Gate 2.
 - `decision_personalizacion.md` explica por qué elijo RAG para esta etapa y compara esa opción con fine-tuning y PEFT.
 - `registro_prompts.py`, `grafo_supervision.py` y `matriz_riesgos.py` documentan versiones, supervisión y riesgos.
-- `docs/evidencia_gate2.md` contiene los resultados observados de las ejecuciones. Complete sus campos con valores reales antes de entregar.
+- `docs/evidencia_gate2.md` contiene los resultados observados, incluida la instalación limpia realizada en otro equipo.
 
 El archivo `gate2_sigra_local.jsonl` es un registro local de la ejecución y está excluido de Git. No incluya datos personales de estudiantes en las preguntas de demostración.
 
-El costo mostrado por el programa es una **estimación**, no un cobro facturado. Para calcularlo debe verificar las tarifas vigentes de los modelos utilizados y configurar localmente en `.env` los valores por millón de tokens de `SIGRA_EMBED_USD_M`, `SIGRA_INPUT_USD_M` y `SIGRA_OUTPUT_USD_M`. Si faltan tarifas o datos de consumo, el programa indica que el costo no está disponible.
+El costo mostrado por el programa es una **estimación**, no un cobro facturado. Para reproducir el cálculo de la consulta, `.env.example` incluye estas tarifas de referencia del nivel **Standard de pago**, en USD por millón de tokens, verificadas el 30 de noviembre de 2026 en la [tabla oficial de Google](https://ai.google.dev/gemini-api/docs/pricing): `SIGRA_EMBED_USD_M=0.15` para `gemini-embedding-001`, `SIGRA_INPUT_USD_M=0.25` y `SIGRA_OUTPUT_USD_M=1.50` para `gemini-3.1-flash-lite`. Al copiar `.env.example` a `.env`, revise que los modelos y precios sigan vigentes y reemplace únicamente el marcador de `GEMINI_API_KEY` por su clave local. Si usa el nivel gratuito, esta estimación con tarifas de pago **no es una factura ni el importe cobrado**. Si faltan tarifas o datos de consumo, el programa informa que el costo no está disponible.
 
 ## Estructura de carpetas
 
