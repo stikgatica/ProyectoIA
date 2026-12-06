@@ -4,8 +4,8 @@
 
 | Dato | Valor |
 |---|---|
-| Fecha UTC | 2026-12-06T23:20:23.142966+00:00 |
-| Commit del código | df30c3504cf811dcff58e25a46f1b984ccb14f6a (sin cambios) |
+| Fecha UTC | 2026-12-06T23:33:40.853720+00:00 |
+| Commit del código | be141eb031e5fa4057d86456354aec1c808e1ef5 (sin cambios) |
 | Docker | Docker version 29.10.1, build c48360f |
 | Docker Compose | Docker Compose version v5.8.1 |
 | Formato | directo |
@@ -35,8 +35,8 @@ Pruebas automáticas: 119 pasan, 0 fallan
 
 | Caso | HTTP | Motor ms | HTTP ms | Traza | Fuentes |
 |---|---|---|---|---|---|
-| E-01 | 200 | 0.05 | 10.195 | trace-5df7f005bb18457f816ebb2fb9c14d94 | fracciones.md |
-| E-02 | 200 | 0.036 | 4.985 | trace-ede8214fccfa4077bef598e060b4f88b | Ninguna |
+| E-01 | 200 | 0.269 | 33.091 | trace-346aec8997634cfea1bd323bbd45bd00 | fracciones.md |
+| E-02 | 200 | 0.038 | 5.338 | trace-1a9e3241098a43f6ac23d5c5185a3862 | Ninguna |
 
 Datos completos: [Registro JSON](registro_ejecucion_datos.json).
 

@@ -1,7 +1,7 @@
 {
   "proyecto": "SIGRA",
-  "fecha_utc": "2026-12-06T23:20:23.142966+00:00",
-  "commit": "df30c3504cf811dcff58e25a46f1b984ccb14f6a",
+  "fecha_utc": "2026-12-06T23:33:40.853720+00:00",
+  "commit": "be141eb031e5fa4057d86456354aec1c808e1ef5",
   "estado_codigo": "sin cambios",
   "modo_modelo": "simulado",
   "formato": "directo",
@@ -20,14 +20,14 @@
       "metodo": "POST",
       "cumple": true,
       "estado_http": 200,
-      "latencia_http_ms": 10.195,
+      "latencia_http_ms": 33.091,
       "salida": {
         "respuesta": "Multiplico o divido numerador y denominador por el mismo número distinto de cero. Por ejemplo, 2/3 y 4/6 son equivalentes. [1]",
         "fuentes": [
           "fracciones.md"
         ],
-        "trace_id": "trace-5df7f005bb18457f816ebb2fb9c14d94",
-        "latencia_ms": 0.05,
+        "trace_id": "trace-346aec8997634cfea1bd323bbd45bd00",
+        "latencia_ms": 0.269,
         "modo": "simulado",
         "formato": "directo",
         "uso": null
@@ -45,12 +45,12 @@
       "metodo": "POST",
       "cumple": true,
       "estado_http": 200,
-      "latencia_http_ms": 4.985,
+      "latencia_http_ms": 5.338,
       "salida": {
         "respuesta": "No tengo información suficiente en el contexto disponible.",
         "fuentes": [],
-        "trace_id": "trace-ede8214fccfa4077bef598e060b4f88b",
-        "latencia_ms": 0.036,
+        "trace_id": "trace-1a9e3241098a43f6ac23d5c5185a3862",
+        "latencia_ms": 0.038,
         "modo": "simulado",
         "formato": "directo",
         "uso": null
