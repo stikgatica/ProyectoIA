@@ -45,7 +45,7 @@ def comando(*args):
         text=True,
         encoding="utf-8",
         errors="replace"
-    ).strip()
+    ).rstrip()
 
 
 def estado_codigo():
