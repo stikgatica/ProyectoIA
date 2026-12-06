@@ -1,0 +1,13 @@
+VERIFICADOR DINAMICO COMPOSE - SIGRA
+------------------------------------------------------------
+FALLA D-1 servicios saludables
+FALLA D-2 comunicacion por red interna
+FALLA D-3 consulta integrada E2E
+  Error: ConnectError
+FALLA D-4 contratos HTTP
+FALLA D-5 usuarios y aislamiento del secreto
+  Imagen inspeccionada: sigra-m3-api:0.1.0
+  Imagen inspeccionada: sigra-m3-interfaz:0.1.0
+PASA  D-6 imagenes sin archivos sensibles detectados
+------------------------------------------------------------
+1 de 6 reglas cumplidas

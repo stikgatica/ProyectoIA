@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIGRA | Asistente de Matemática</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: #eef3f9;
+    color: #203047;
+}
+
+header {
+    background: #142e50;
+    color: white;
+    padding: 28px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 34px;
+}
+
+header p {
+    margin: 6px 0;
+}
+
+main {
+    max-width: 850px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+.panel {
+    background: white;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px #0000000b;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin: 16px 0 8px;
+}
+
+select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    font: inherit;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+button {
+    border: 0;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.principal {
+    background: #2563eb;
+    color: white;
+    font-weight: 600;
+    width: 100%;
+    margin-top: 18px;
+}
+
+.principal:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+.sugerencia {
+    background: #e8efff;
+    color: #1e40af;
+    margin: 4px 4px 4px 0;
+}
+
+.respuesta {
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.detalles {
+    background: #f1f5f9;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.error {
+    color: #b91c1c;
+    background: #fef2f2;
+    padding: 14px;
+    border-radius: 8px;
+}
+
+footer {
+    text-align: center;
+    color: #64748b;
+    padding: 20px;
+    font-size: 13px;
+}
+
+[hidden] {
+    display: none !important;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>SIGRA</h1>
+    <p>Sistema Inteligente de Gestión y Refuerzo
+       de Aprendizajes</p>
+    <p>Asistente de Matemática</p>
+</header>
+
+<main>
+
+<section class="panel">
+
+    <h2>¿Qué aprenderemos hoy?</h2>
+
+    <form id="formulario">
+
+        <label for="curso">Selecciona tu curso</label>
+
+        <select id="curso">
+            <option value="1">1° básico</option>
+            <option value="2">2° básico</option>
+            <option value="3">3° básico</option>
+            <option value="4">4° básico</option>
+            <option value="5" selected>5° básico</option>
+            <option value="6">6° básico</option>
+            <option value="7">7° básico</option>
+            <option value="8">8° básico</option>
+        </select>
+
+        <label for="pregunta">Tu pregunta matemática</label>
+
+        <textarea id="pregunta"
+            minlength="3"
+            maxlength="500"
+            required
+            placeholder="Escribe aquí tu pregunta..."></textarea>
+
+        <p>Preguntas sugeridas:</p>
+
+        <button type="button" class="sugerencia"
+            onclick="sugerir('¿Cómo obtengo una fracción equivalente?')">
+            Fracciones
+        </button>
+
+        <button type="button" class="sugerencia"
+            onclick="sugerir('¿Cómo calculo el promedio?')">
+            Promedio
+        </button>
+
+        <button type="button" class="sugerencia"
+            onclick="sugerir('¿Cómo calculo el perímetro?')">
+            Perímetro
+        </button>
+
+        <button type="submit" id="enviar" class="principal">
+            Consultar a SIGRA
+        </button>
+
+    </form>
+
+    <p id="estado" role="status" aria-live="polite"></p>
+
+    <div id="error" class="error" role="alert" hidden></div>
+
+</section>
+
+<section id="resultado" class="panel" hidden>
+
+    <h2>Respuesta de SIGRA</h2>
+
+    <div id="respuesta" class="respuesta"></div>
+
+    <h3>Fuentes consultadas</h3>
+    <ul id="fuentes"></ul>
+
+    <details>
+        <summary>Información técnica</summary>
+
+        <div class="detalles">
+            <p>Modo: <span id="modo"></span></p>
+            <p>Formato: <span id="formato"></span></p>
+            <p>Latencia del motor:
+               <span id="latencia"></span> ms</p>
+            <p>Trace ID: <span id="traza"></span></p>
+        </div>
+    </details>
+
+</section>
+
+</main>
+
+<footer>
+    SIGRA · Proyecto de Especialización en Inteligencia Artificial
+    · 2026
+</footer>
+
+<script>
+const obtener = id => document.getElementById(id);
+
+function sugerir(texto) {
+    obtener("pregunta").value = texto;
+    obtener("pregunta").focus();
+}
+
+obtener("formulario").addEventListener("submit", async evento => {
+
+    evento.preventDefault();
+
+    const pregunta = obtener("pregunta").value.trim();
+    const curso = Number(obtener("curso").value);
+
+    obtener("error").hidden = true;
+    obtener("resultado").hidden = true;
+
+    if (pregunta.length < 3) {
+        obtener("error").textContent =
+            "Escribe una pregunta de al menos tres caracteres.";
+        obtener("error").hidden = false;
+        return;
+    }
+
+    obtener("enviar").disabled = true;
+    obtener("estado").textContent = "Consultando a SIGRA...";
+
+    try {
+        const respuesta = await fetch("/consultar", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                pregunta: pregunta,
+                curso: curso,
+                k: 3
+            })
+        });
+
+        const datos = await respuesta.json();
+
+        if (!respuesta.ok) {
+            throw new Error(
+                datos.mensaje || `Error HTTP ${respuesta.status}`
+            );
+        }
+
+        obtener("respuesta").textContent = datos.respuesta;
+        obtener("modo").textContent = datos.modo;
+        obtener("formato").textContent = datos.formato;
+        obtener("latencia").textContent = datos.latencia_ms;
+        obtener("traza").textContent = datos.trace_id;
+
+        const fuentes = obtener("fuentes");
+        fuentes.replaceChildren();
+
+        for (const fuente of datos.fuentes || []) {
+            const li = document.createElement("li");
+            li.textContent = fuente;
+            fuentes.appendChild(li);
+        }
+
+        if (!fuentes.children.length) {
+            const li = document.createElement("li");
+            li.textContent = "No se encontraron fuentes.";
+            fuentes.appendChild(li);
+        }
+
+        obtener("resultado").hidden = false;
+        obtener("estado").textContent = "Consulta completada.";
+
+    } catch (error) {
+
+        obtener("error").textContent = error.message;
+        obtener("error").hidden = false;
+        obtener("estado").textContent = "Consulta no completada.";
+
+    } finally {
+
+        obtener("enviar").disabled = false;
+
+    }
+});
+</script>
+
+</body>
+</html>

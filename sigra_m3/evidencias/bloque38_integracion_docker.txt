@@ -1,0 +1,45 @@
+NAME                  IMAGE                     COMMAND                  SERVICE    CREATED         STATUS                   PORTS
+sigra-m3-api-1        sigra-m3-api:0.1.0        "uvicorn servicio.ma…"   api        2 minutes ago   Up 2 minutes (healthy)   127.0.0.1:8099->8000/tcp
+sigra-m3-interfaz-1   sigra-m3-interfaz:0.1.0   "uvicorn main:app --…"   interfaz   2 minutes ago   Up 2 minutes (healthy)   127.0.0.1:8081->8000/tcp
+api-1       | INFO:     127.0.0.1:47480 - "GET /salud HTTP/1.1" 200 OK
+api-1       | INFO:     127.0.0.1:60820 - "GET /salud HTTP/1.1" 200 OK
+interfaz-1  | INFO:     127.0.0.1:47496 - "GET /salud HTTP/1.1" 200 OK
+interfaz-1  | INFO:     127.0.0.1:60832 - "GET /salud HTTP/1.1" 200 OK
+interfaz-1  | INFO:     127.0.0.1:60880 - "GET /salud HTTP/1.1" 200 OK
+api-1       | INFO:     127.0.0.1:60870 - "GET /salud HTTP/1.1" 200 OK
+api-1       | INFO:     127.0.0.1:48896 - "GET /salud HTTP/1.1" 200 OK
+api-1       | INFO:     127.0.0.1:48920 - "GET /salud HTTP/1.1" 200 OK
+interfaz-1  | INFO:     127.0.0.1:48900 - "GET /salud HTTP/1.1" 200 OK
+interfaz-1  | INFO:     127.0.0.1:48926 - "GET /salud HTTP/1.1" 200 OK
+api-1       | INFO:     127.0.0.1:40256 - "GET /salud HTTP/1.1" 200 OK
+api-1       | INFO:     127.0.0.1:40308 - "GET /salud HTTP/1.1" 200 OK
+interfaz-1  | INFO:     127.0.0.1:40270 - "GET /salud HTTP/1.1" 200 OK
+interfaz-1  | INFO:     127.0.0.1:53200 - "GET /salud HTTP/1.1" 200 OK
+api-1       | INFO:     127.0.0.1:53234 - "GET /salud HTTP/1.1" 200 OK
+api-1       | INFO:     127.0.0.1:54374 - "GET /salud HTTP/1.1" 200 OK
+api-1       | INFO:     127.0.0.1:54398 - "GET /salud HTTP/1.1" 200 OK
+interfaz-1  | INFO:     127.0.0.1:53240 - "GET /salud HTTP/1.1" 200 OK
+interfaz-1  | INFO:     127.0.0.1:54380 - "GET /salud HTTP/1.1" 200 OK
+interfaz-1  | INFO:     127.0.0.1:54402 - "GET /salud HTTP/1.1" 200 OK
+interfaz-1  | INFO:     127.0.0.1:36358 - "GET /salud HTTP/1.1" 200 OK
+interfaz-1  | INFO:     127.0.0.1:36404 - "GET /salud HTTP/1.1" 200 OK
+api-1       | INFO:     127.0.0.1:36350 - "GET /salud HTTP/1.1" 200 OK
+api-1       | INFO:     127.0.0.1:36402 - "GET /salud HTTP/1.1" 200 OK
+api-1       | INFO:     127.0.0.1:43320 - "GET /salud HTTP/1.1" 200 OK
+api-1       | INFO:     127.0.0.1:43366 - "GET /salud HTTP/1.1" 200 OK
+api-1       | INFO:     127.0.0.1:41038 - "GET /salud HTTP/1.1" 200 OK
+api-1       | INFO:     127.0.0.1:41080 - "GET /salud HTTP/1.1" 200 OK
+api-1       | INFO:     127.0.0.1:58138 - "GET /salud HTTP/1.1" 200 OK
+api-1       | INFO:     127.0.0.1:58164 - "GET /salud HTTP/1.1" 200 OK
+interfaz-1  | INFO:     127.0.0.1:43334 - "GET /salud HTTP/1.1" 200 OK
+interfaz-1  | INFO:     127.0.0.1:43376 - "GET /salud HTTP/1.1" 200 OK
+api-1       | INFO:     127.0.0.1:42854 - "GET /salud HTTP/1.1" 200 OK
+api-1       | INFO:     127.0.0.1:42900 - "GET /salud HTTP/1.1" 200 OK
+interfaz-1  | INFO:     127.0.0.1:41054 - "GET /salud HTTP/1.1" 200 OK
+interfaz-1  | INFO:     127.0.0.1:41094 - "GET /salud HTTP/1.1" 200 OK
+interfaz-1  | INFO:     127.0.0.1:58140 - "GET /salud HTTP/1.1" 200 OK
+interfaz-1  | INFO:     127.0.0.1:58176 - "GET /salud HTTP/1.1" 200 OK
+interfaz-1  | INFO:     127.0.0.1:42860 - "GET /salud HTTP/1.1" 200 OK
+interfaz-1  | INFO:     127.0.0.1:42912 - "GET /salud HTTP/1.1" 200 OK
+{"estado":"ok","modo":"simulado","formato":"directo"}
+{"respuesta":"Sumo todos los datos y divido por la cantidad de datos. Para 4, 6 y 8 el promedio es 6. [1]","fuentes":["promedio.md"],"trace_id":"trace-71605c93d5754f9d8c033cd9b0e9d4f7","latencia_ms":0.064,"modo":"simulado","formato":"directo","uso":null}

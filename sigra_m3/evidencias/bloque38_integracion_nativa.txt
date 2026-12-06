@@ -1,0 +1,6 @@
+=== API SIGRA ===
+{"estado":"ok","modo":"simulado","formato":"directo"}
+=== INTERFAZ SIGRA ===
+{"estado":"ok","servicio":"interfaz"}
+=== CONSULTA INTEGRADA ===
+{"respuesta":"Sumo todos los datos y divido por la cantidad de datos. Para 4, 6 y 8 el promedio es 6. [1]","fuentes":["promedio.md"],"trace_id":"trace-0d974ec4e63142e79324057dbceee1f9","latencia_ms":0.07,"modo":"simulado","formato":"directo","uso":null}

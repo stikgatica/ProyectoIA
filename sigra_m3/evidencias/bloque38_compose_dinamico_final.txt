@@ -1,0 +1,14 @@
+VERIFICADOR DINAMICO COMPOSE - SIGRA
+------------------------------------------------------------
+PASA  D-1 servicios saludables
+PASA  D-2 comunicacion por red interna
+PASA  D-3 consulta integrada E2E
+  Matriz HTTP API: 19/19
+  Curso invalido desde interfaz: 422
+PASA  D-4 contratos HTTP
+PASA  D-5 usuarios y aislamiento del secreto
+  Imagen inspeccionada: sigra-m3-api:0.1.0
+  Imagen inspeccionada: sigra-m3-interfaz:0.1.0
+PASA  D-6 imagenes sin archivos sensibles detectados
+------------------------------------------------------------
+6 de 6 reglas cumplidas

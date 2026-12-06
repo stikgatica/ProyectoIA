@@ -1,0 +1,71 @@
+name: sigra-m3
+
+services:
+
+  api:
+    image: sigra-m3-api:0.1.0
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    environment:
+      SIGRA_MODO: simulado
+      SIGRA_FORMATO: directo
+
+    secrets:
+      - sigra_demo_token
+
+    ports:
+      - "127.0.0.1:8099:8000"
+
+    networks:
+      - red_sigra
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/salud', timeout=2)"
+      interval: 5s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+  interfaz:
+    image: sigra-m3-interfaz:0.1.0
+    build:
+      context: ./interfaz
+      dockerfile: Dockerfile
+
+    environment:
+      API_URL: http://api:8000
+
+    ports:
+      - "127.0.0.1:8081:8000"
+
+    depends_on:
+      api:
+        condition: service_healthy
+
+    networks:
+      - red_sigra
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/salud', timeout=2)"
+      interval: 5s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+networks:
+  red_sigra:
+    driver: bridge
+
+secrets:
+  sigra_demo_token:
+    file: ./.secrets/sigra_demo_token.txt

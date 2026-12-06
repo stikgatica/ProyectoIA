@@ -30,3 +30,6 @@ credenciales.json
 
 vectorstore_sigra_practica/
 gate2_sigra_local.jsonl
+
+# Secretos locales de SIGRA
+.secrets/

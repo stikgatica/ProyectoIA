@@ -1,0 +1,11 @@
+VERIFICADOR ESTATICO COMPOSE - SIGRA
+Archivo: compose.yaml
+------------------------------------------------------------
+PASA  C-1 servicios api e interfaz
+PASA  C-2 imagenes con versiones fijas
+PASA  C-3 healthchecks y dependencia saludable
+PASA  C-4 red compartida y nombre de servicio
+PASA  C-5 secreto exclusivo de la API
+PASA  C-6 puertos locales y secreto fuera de Git
+------------------------------------------------------------
+6 de 6 reglas cumplidas

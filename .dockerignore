@@ -31,3 +31,6 @@ credenciales.json
 **/*.pyc
 tests
 docs
+
+# Secretos locales de SIGRA
+.secrets/

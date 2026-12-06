@@ -1,0 +1,14 @@
+**
+!Dockerfile
+!.dockerignore
+!requirements.txt
+!main.py
+!index.html
+
+.env
+.env.*
+.git
+.venv
+credenciales.json
+__pycache__
+*.pyc

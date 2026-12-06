@@ -124,3 +124,65 @@ credenciales de Gemini.
 Para Gate 2 se mantiene requirements_practicas_sigra.txt.
 
 Informe tecnico: sigra_m3/bloque37_docker.md
+
+## CORE 38 - Docker Compose
+
+### Requisitos
+
+- Python 3.14.
+- Docker Desktop con Docker Compose.
+- Git.
+- Puertos locales 8081 y 8099 disponibles.
+
+### Preparacion desde Git Bash
+
+    python -m venv .venv
+    source .venv/Scripts/activate
+    python -m pip install -r requirements-dev.txt
+    python generar_secreto.py
+
+Si ya existe un entorno virtual operativo, se puede
+reutilizar sin recrearlo.
+
+El secreto generado es ficticio, local y exclusivo
+para la demostracion de Docker Compose.
+
+### Validacion de configuracion
+
+    docker compose config --quiet
+    python verificar_compose.py
+
+### Construccion y arranque
+
+    docker compose up -d --build --wait
+    docker compose ps
+
+### Acceso
+
+- Interfaz: http://127.0.0.1:8081
+- API: http://127.0.0.1:8099/docs
+- Salud: http://127.0.0.1:8099/salud
+
+### Verificacion dinamica
+
+    python verificar_compose_dinamico.py
+
+### Detener SIGRA
+
+    docker compose down
+
+Este comando afecta al proyecto Compose de SIGRA,
+no al proyecto independiente de la profesora.
+
+### Seguridad
+
+- No incorporar .secrets/ al repositorio.
+- No utilizar credenciales reales en la demostracion.
+- El secreto se monta exclusivamente en la API.
+- Ambos servicios se ejecutan sin privilegios root.
+- Los puertos publicados se limitan a localhost.
+- El motor opera en modo simulado.
+
+Informe tecnico: sigra_m3/bloque38_compose.md
+
+Revision cruzada: REVISION_CRUZADA.md
