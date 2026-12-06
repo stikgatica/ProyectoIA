@@ -1,0 +1,182 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.8, pytest-9.2.0, pluggy-1.7.0 -- E:\CursoIA\ProyectoIA\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: E:\CursoIA\SIGRA_B39_FALLA.fUI2Bs
+plugins: anyio-4.15.1, langsmith-0.16.2
+collecting ... collected 6 items
+
+tests/test_pruebas_parciales.py::test_generacion_aislada PASSED          [ 16%]
+tests/test_pruebas_parciales.py::test_generacion_pista_aislada PASSED    [ 33%]
+tests/test_pruebas_parciales.py::test_generacion_sin_documentos PASSED   [ 50%]
+tests/test_pruebas_parciales.py::test_proxy_reenvia_contrato FAILED      [ 66%]
+tests/test_pruebas_parciales.py::test_proxy_conserva_error_422 PASSED    [ 83%]
+tests/test_pruebas_parciales.py::test_proxy_api_no_disponible PASSED     [100%]
+
+================================== FAILURES ===================================
+_________________________ test_proxy_reenvia_contrato _________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000018FAFFDA780>
+
+    def test_proxy_reenvia_contrato(monkeypatch):
+
+        monkeypatch.setattr(
+            proxy, "API_URL", "http://api:8000"
+        )
+
+        def simular(solicitud, timeout):
+
+            assert solicitud.full_url == (
+                "http://api:8000/consultas_v2"
+            )
+
+            assert solicitud.get_method() == "POST"
+            assert solicitud.get_header(
+                "Content-type"
+            ) == "application/json"
+
+            assert json.loads(solicitud.data) == ENTRADA
+            assert timeout == 10
+
+            return RespuestaSimulada(SALIDA)
+
+        monkeypatch.setattr(proxy, "urlopen", simular)
+
+>       r = TestClient(proxy.app).post(
+            "/consultar", json=ENTRADA
+        )
+
+tests\test_pruebas_parciales.py:100:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\ProyectoIA\.venv\Lib\site-packages\httpx2\_client.py:1198: in post
+    return self.request(
+..\ProyectoIA\.venv\Lib\site-packages\starlette\testclient.py:518: in request
+    return super().request(
+..\ProyectoIA\.venv\Lib\site-packages\httpx2\_client.py:791: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\ProyectoIA\.venv\Lib\site-packages\httpx2\_client.py:988: in send
+    raise exc
+..\ProyectoIA\.venv\Lib\site-packages\httpx2\_client.py:982: in send
+    response.read()
+..\ProyectoIA\.venv\Lib\site-packages\httpx2\_models.py:890: in read
+    self._content = b"".join(self.iter_bytes())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\ProyectoIA\.venv\Lib\site-packages\httpx2\_models.py:906: in iter_bytes
+    for raw_bytes in self.iter_raw():
+                     ^^^^^^^^^^^^^^^
+..\ProyectoIA\.venv\Lib\site-packages\httpx2\_models.py:961: in iter_raw
+    for raw_stream_bytes in self.stream:
+                            ^^^^^^^^^^^
+..\ProyectoIA\.venv\Lib\site-packages\httpx2\_client.py:138: in __iter__
+    yield from self._stream
+..\ProyectoIA\.venv\Lib\site-packages\starlette\testclient.py:384: in iter_body
+    exit_stack.close()
+C:\Users\Stik G\AppData\Local\Programs\Python\Python314\Lib\contextlib.py:627: in close
+    self.__exit__(None, None, None)
+C:\Users\Stik G\AppData\Local\Programs\Python\Python314\Lib\contextlib.py:619: in __exit__
+    raise exc
+C:\Users\Stik G\AppData\Local\Programs\Python\Python314\Lib\contextlib.py:604: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+..\ProyectoIA\.venv\Lib\site-packages\starlette\testclient.py:399: in close_app
+    raise exception
+..\ProyectoIA\.venv\Lib\site-packages\anyio\from_thread.py:265: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\ProyectoIA\.venv\Lib\site-packages\starlette\testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+..\ProyectoIA\.venv\Lib\site-packages\fastapi\applications.py:1224: in __call__
+    await super().__call__(scope, receive, send)
+..\ProyectoIA\.venv\Lib\site-packages\starlette\applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\ProyectoIA\.venv\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+..\ProyectoIA\.venv\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+..\ProyectoIA\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+..\ProyectoIA\.venv\Lib\site-packages\fastapi\_body_limit.py:80: in __call__
+    await self.app(scope, receive, send)
+..\ProyectoIA\.venv\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+..\ProyectoIA\.venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\ProyectoIA\.venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\ProyectoIA\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+..\ProyectoIA\.venv\Lib\site-packages\starlette\routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\ProyectoIA\.venv\Lib\site-packages\fastapi\routing.py:2929: in app
+    await route.handle(scope, receive, send)
+..\ProyectoIA\.venv\Lib\site-packages\fastapi\routing.py:1375: in handle
+    await super().handle(scope, receive, send)
+..\ProyectoIA\.venv\Lib\site-packages\starlette\routing.py:289: in handle
+    await self.app(scope, receive, send)
+..\ProyectoIA\.venv\Lib\site-packages\fastapi\routing.py:175: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+..\ProyectoIA\.venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\ProyectoIA\.venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\ProyectoIA\.venv\Lib\site-packages\fastapi\routing.py:161: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+..\ProyectoIA\.venv\Lib\site-packages\fastapi\routing.py:762: in app
+    raw_response = await run_endpoint_function(
+..\ProyectoIA\.venv\Lib\site-packages\fastapi\routing.py:383: in run_endpoint_function
+    return await run_in_threadpool(
+..\ProyectoIA\.venv\Lib\site-packages\starlette\concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\ProyectoIA\.venv\Lib\site-packages\anyio\to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+..\ProyectoIA\.venv\Lib\site-packages\anyio\_backends\_asyncio.py:2706: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+..\ProyectoIA\.venv\Lib\site-packages\anyio\_backends\_asyncio.py:1100: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+..\ProyectoIA\.venv\Lib\site-packages\fastapi\telemetry\_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+interfaz\main.py:51: in consultar
+    with urlopen(solicitud, timeout=10) as respuesta:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+solicitud = <urllib.request.Request object at 0x0000018FB005C2F0>, timeout = 10
+
+    def simular(solicitud, timeout):
+
+        assert solicitud.full_url == (
+            "http://api:8000/consultas_v2"
+        )
+
+        assert solicitud.get_method() == "POST"
+        assert solicitud.get_header(
+            "Content-type"
+        ) == "application/json"
+
+>       assert json.loads(solicitud.data) == ENTRADA
+E       AssertionError: assert {'pregunta': ...: '5', 'k': 3} == {'pregunta': ...o': 5, 'k': 3}
+E
+E         Omitting 2 identical items, use -vv to show
+E         Differing items:
+E         {'curso': '5'} != {'curso': 5}
+E
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           {...
+E
+E         ...Full output truncated, use '-vv' to show
+
+tests\test_pruebas_parciales.py:93: AssertionError
+============================== warnings summary ===============================
+..\ProyectoIA\.venv\Lib\site-packages\langsmith\_internal\_beta_decorator.py:92: 17 warnings
+  E:\CursoIA\ProyectoIA\.venv\Lib\site-packages\langsmith\_internal\_beta_decorator.py:92: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(func):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_pruebas_parciales.py::test_proxy_reenvia_contrato - Asserti...
+================== 1 failed, 5 passed, 17 warnings in 0.88s ===================

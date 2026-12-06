@@ -186,3 +186,26 @@ no al proyecto independiente de la profesora.
 Informe tecnico: sigra_m3/bloque38_compose.md
 
 Revision cruzada: REVISION_CRUZADA.md
+
+## Bloque 39 - Pruebas parciales
+
+Ejecutar pruebas parciales existentes:
+
+    python -m pytest -v sigra_m3/test_sigra.py -k 'recuperacion or generacion or no_motor or fallo_motor or verificador'
+
+Ejecutar pruebas aisladas de generacion y proxy:
+
+    python -m pytest -v tests/test_pruebas_parciales.py
+
+Ejecutar regresion integral:
+
+    python -m pytest -q tests sigra_m3/test_sigra.py
+
+Resultados verificados al 2026-12-06:
+
+- Pruebas parciales existentes: 5/5.
+- Nuevas pruebas aisladas: 6/6.
+- Defecto controlado detectado y corregido.
+- Regresion integral: 119/119.
+
+Informe: sigra_m3/bloque39_pruebas_parciales.md
