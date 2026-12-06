@@ -1,0 +1,4 @@
+AVISO: CA-07 no tiene ningun dato concreto
+ERROR: Falta docs\revision_alcance.md: registra la revision cruzada
+
+1 problema(s) por resolver

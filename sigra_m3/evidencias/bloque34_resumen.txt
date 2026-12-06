@@ -1,0 +1,7 @@
+RF: 6 | RNF: 4
+Alcance: imprescindibles 3, deseables 1, fuera de alcance 2
+Criterios de aceptacion: 10
+Imprescindibles y RNF sin criterio: ninguno
+Hitos: 5 | Horas planificadas: 14.0 h de 14.0 h posibles (18.0 h menos 4.0 h de margen)
+Criterios que ningun hito comprueba: ninguno
+Hitos sin criterio: ninguno

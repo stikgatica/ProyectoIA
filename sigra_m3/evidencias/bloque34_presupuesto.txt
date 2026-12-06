@@ -1,0 +1,16 @@
+PRESUPUESTO DE ALCANCE - SIGRA
+---------------------------------------------
+Horas disponibles: 18 h
+Margen de imprevistos: 4 h
+Reserva de pruebas y defensa: 4 h
+Presupuesto: 10 h
+
+FUNCIONALIDADES
+RF-01: API FastAPI y validaciones - 2 h
+RF-02: Integracion del motor RAG - 2 h
+RF-03: Interfaz web - 3 h
+RNF-04: Docker y Compose - 3 h
+
+Total de construccion: 10 h
+Saldo disponible: 0 h
+RESULTADO: El alcance cabe en el presupuesto.
