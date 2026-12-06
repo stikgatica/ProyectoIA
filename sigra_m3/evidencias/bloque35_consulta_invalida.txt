@@ -1,0 +1,7 @@
+HTTP/1.1 422 Unprocessable Content
+date: Sun, 06 Dec 2026 20:21:15 GMT
+server: uvicorn
+content-length: 95
+content-type: application/json
+
+{"codigo":"entrada_invalida","mensaje":"Revise pregunta (3–500), curso (1–8) y k (1–5)."}
