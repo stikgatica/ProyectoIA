@@ -1,0 +1,3 @@
+[OK] Estructura de la ficha
+[OK] 7 requisitos funcionales y no funcionales
+[ERROR] RF01: criterio y pruebas definidos
