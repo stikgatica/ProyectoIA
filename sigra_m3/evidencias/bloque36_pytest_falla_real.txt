@@ -1,0 +1,53 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.8, pytest-9.2.0, pluggy-1.7.0 -- E:\CursoIA\ProyectoIA\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: E:\CursoIA\SIGRA_CORE36_FALLA.t6cNRZ
+plugins: anyio-4.15.1, langsmith-0.16.2
+collecting ... collected 20 items
+
+tests/test_api.py::test_caso[V-01] PASSED                                [  5%]
+tests/test_api.py::test_caso[V-02] PASSED                                [ 10%]
+tests/test_api.py::test_caso[V-03] PASSED                                [ 15%]
+tests/test_api.py::test_caso[V-04] PASSED                                [ 20%]
+tests/test_api.py::test_caso[V-05] PASSED                                [ 25%]
+tests/test_api.py::test_caso[V-06] PASSED                                [ 30%]
+tests/test_api.py::test_caso[I-01] PASSED                                [ 35%]
+tests/test_api.py::test_caso[I-02] PASSED                                [ 40%]
+tests/test_api.py::test_caso[I-03] PASSED                                [ 45%]
+tests/test_api.py::test_caso[I-04] PASSED                                [ 50%]
+tests/test_api.py::test_caso[I-05] PASSED                                [ 55%]
+tests/test_api.py::test_caso[I-06] FAILED                                [ 60%]
+tests/test_api.py::test_caso[I-07] PASSED                                [ 65%]
+tests/test_api.py::test_caso[I-08] PASSED                                [ 70%]
+tests/test_api.py::test_caso[I-09] PASSED                                [ 75%]
+tests/test_api.py::test_caso[I-10] PASSED                                [ 80%]
+tests/test_api.py::test_caso[I-11] PASSED                                [ 85%]
+tests/test_api.py::test_caso[I-12] PASSED                                [ 90%]
+tests/test_api.py::test_caso[I-13] PASSED                                [ 95%]
+tests/test_api.py::test_error_500_sin_detalles PASSED                    [100%]
+
+================================== FAILURES ===================================
+_______________________________ test_caso[I-06] _______________________________
+
+caso = {'id': 'I-06', 'descripcion': 'CA-02: curso superior a 8', 'metodo': 'POST', 'ruta': '/consultas_v2', ...}
+
+    @pytest.mark.parametrize("caso", CASOS, ids=[c["id"] for c in CASOS])
+    def test_caso(caso):
+        ok, estado, cuerpo = ejecutar_caso(cliente, caso)
+>       assert ok, (
+            f"{caso['id']}: esperado {caso['estado']} con "
+            f"{caso['contiene']!r}, obtenido {estado}: {cuerpo[:80]}"
+        )
+E       AssertionError: I-06: esperado 422 con 'entrada_invalida', obtenido 200: {"respuesta":"Sumo todos los datos y divido por la cantidad de datos. Para 4, 6
+E       assert False
+
+tests\test_api.py:21: AssertionError
+============================== warnings summary ===============================
+..\ProyectoIA\.venv\Lib\site-packages\langsmith\_internal\_beta_decorator.py:92: 17 warnings
+  E:\CursoIA\ProyectoIA\.venv\Lib\site-packages\langsmith\_internal\_beta_decorator.py:92: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(func):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_api.py::test_caso[I-06] - AssertionError: I-06: esperado 42...
+================== 1 failed, 19 passed, 17 warnings in 0.58s ==================

@@ -18,8 +18,8 @@ pluggy==1.7.0
 pyasn1==0.6.4
 pyasn1_modules==0.4.2
 pycparser==3.11
-pydantic==2.14.1
-pydantic_core==2.50.1
+pydantic==2.14.4
+pydantic-core==2.50.5
 Pygments==2.21.0
 pytest==9.2.0
 python-dotenv==1.2.4
@@ -30,3 +30,6 @@ typing-inspection==0.4.4
 typing_extensions==4.16.0
 urllib3==2.8.0
 websockets==16.1.1
+fastapi==0.165.0
+uvicorn==0.55.0
+httpx2==2.16.2

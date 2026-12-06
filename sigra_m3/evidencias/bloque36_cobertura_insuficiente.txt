@@ -1,0 +1,9 @@
+ERROR: hay 3 casos invalidos y se piden 5
+ERROR: ningun caso invalido espera el estado 404
+ERROR: ningun caso invalido espera el estado 405
+
+Codigo de salida del registrador: 1
+OK: cobertura insuficiente detectada.
+OK: no se genero un registro invalido.
+OK: copia temporal eliminada.
+OK: archivos originales conservados.

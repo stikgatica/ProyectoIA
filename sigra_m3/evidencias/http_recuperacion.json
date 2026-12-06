@@ -1,0 +1,191 @@
+[
+  {
+    "id": "V01",
+    "metodo": "POST",
+    "ruta": "/consultas_v2",
+    "estado_esperado": 200,
+    "estado_real": 200,
+    "respuesta": {
+      "respuesta": "Multiplico o divido numerador y denominador por el mismo número distinto de cero. Por ejemplo, 2/3 y 4/6 son equivalentes. [1]",
+      "fuentes": [
+        "fracciones.md"
+      ],
+      "trace_id": "trace-0a2ad549e0104fb68472ce9c47d4a2a0",
+      "latencia_ms": 0.047,
+      "modo": "simulado",
+      "formato": "directo",
+      "uso": null
+    },
+    "ok": true,
+    "http_ms": 411.35
+  },
+  {
+    "id": "V02",
+    "metodo": "POST",
+    "ruta": "/consultas_v2",
+    "estado_esperado": 200,
+    "estado_real": 200,
+    "respuesta": {
+      "respuesta": "Sumo dos veces el largo y dos veces el ancho. Si mide 5 cm y 3 cm, el perímetro es 16 cm. [1]",
+      "fuentes": [
+        "perimetro.md"
+      ],
+      "trace_id": "trace-3948e89799924d929f0f5c9208f6e77d",
+      "latencia_ms": 0.042,
+      "modo": "simulado",
+      "formato": "directo",
+      "uso": null
+    },
+    "ok": true,
+    "http_ms": 2.842
+  },
+  {
+    "id": "V03",
+    "metodo": "POST",
+    "ruta": "/consultas_v2",
+    "estado_esperado": 200,
+    "estado_real": 200,
+    "respuesta": {
+      "respuesta": "Sumo todos los datos y divido por la cantidad de datos. Para 4, 6 y 8 el promedio es 6. [1]",
+      "fuentes": [
+        "promedio.md"
+      ],
+      "trace_id": "trace-53b73fd0a49e4f798e6665a6763d5102",
+      "latencia_ms": 0.03,
+      "modo": "simulado",
+      "formato": "directo",
+      "uso": null
+    },
+    "ok": true,
+    "http_ms": 1.391
+  },
+  {
+    "id": "V04",
+    "metodo": "POST",
+    "ruta": "/consultas_v2",
+    "estado_esperado": 200,
+    "estado_real": 200,
+    "respuesta": {
+      "respuesta": "No tengo información suficiente en el contexto disponible.",
+      "fuentes": [],
+      "trace_id": "trace-7c356bb1128d444aab582f86650d3a86",
+      "latencia_ms": 0.026,
+      "modo": "simulado",
+      "formato": "directo",
+      "uso": null
+    },
+    "ok": true,
+    "http_ms": 1.224
+  },
+  {
+    "id": "I01",
+    "metodo": "POST",
+    "ruta": "/consultas_v2",
+    "estado_esperado": 422,
+    "estado_real": 422,
+    "respuesta": {
+      "codigo": "entrada_invalida",
+      "mensaje": "Revise pregunta (3–500), curso (1–8) y k (1–5)."
+    },
+    "ok": true,
+    "http_ms": 1.117
+  },
+  {
+    "id": "I02",
+    "metodo": "POST",
+    "ruta": "/consultas_v2",
+    "estado_esperado": 422,
+    "estado_real": 422,
+    "respuesta": {
+      "codigo": "entrada_invalida",
+      "mensaje": "Revise pregunta (3–500), curso (1–8) y k (1–5)."
+    },
+    "ok": true,
+    "http_ms": 1.042
+  },
+  {
+    "id": "I03",
+    "metodo": "POST",
+    "ruta": "/consultas_v2",
+    "estado_esperado": 422,
+    "estado_real": 422,
+    "respuesta": {
+      "codigo": "entrada_invalida",
+      "mensaje": "Revise pregunta (3–500), curso (1–8) y k (1–5)."
+    },
+    "ok": true,
+    "http_ms": 1.006
+  },
+  {
+    "id": "I04",
+    "metodo": "POST",
+    "ruta": "/consultas_v2",
+    "estado_esperado": 422,
+    "estado_real": 422,
+    "respuesta": {
+      "codigo": "entrada_invalida",
+      "mensaje": "Revise pregunta (3–500), curso (1–8) y k (1–5)."
+    },
+    "ok": true,
+    "http_ms": 0.993
+  },
+  {
+    "id": "I05",
+    "metodo": "GET",
+    "ruta": "/consultas_v2",
+    "estado_esperado": 405,
+    "estado_real": 405,
+    "respuesta": {
+      "codigo": "metodo_no_permitido",
+      "mensaje": "Solicitud no disponible."
+    },
+    "ok": true,
+    "http_ms": 0.728
+  },
+  {
+    "id": "I06",
+    "metodo": "GET",
+    "ruta": "/no-existe",
+    "estado_esperado": 404,
+    "estado_real": 404,
+    "respuesta": {
+      "codigo": "no_encontrado",
+      "mensaje": "Solicitud no disponible."
+    },
+    "ok": true,
+    "http_ms": 0.696
+  },
+  {
+    "id": "I07",
+    "metodo": "POST",
+    "ruta": "/consultas_v2",
+    "estado_esperado": 422,
+    "estado_real": 422,
+    "respuesta": {
+      "codigo": "entrada_invalida",
+      "mensaje": "Revise pregunta (3–500), curso (1–8) y k (1–5)."
+    },
+    "ok": true,
+    "http_ms": 0.822
+  },
+  {
+    "id": "B01",
+    "metodo": "POST",
+    "ruta": "/consultas_v2",
+    "estado_esperado": 200,
+    "estado_real": 200,
+    "respuesta": {
+      "respuesta": "Sumo todos los datos y divido por la cantidad de datos. Para 4, 6 y 8 el promedio es 6. [1]",
+      "fuentes": [
+        "promedio.md"
+      ],
+      "trace_id": "trace-cfea5c5b0ca148d99e80cc61a2a7b377",
+      "latencia_ms": 0.029,
+      "modo": "simulado",
+      "formato": "directo",
+      "uso": null
+    },
+    "ok": true,
+    "http_ms": 1.256
+  }
+]

@@ -1,0 +1,33 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.8, pytest-9.2.0, pluggy-1.7.0 -- E:\CursoIA\ProyectoIA\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: E:\CursoIA\ProyectoIA
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.16.2
+collecting ... collected 17 items
+
+sigra_m3/test_sigra.py::test_http[V01] PASSED                            [  5%]
+sigra_m3/test_sigra.py::test_http[V02] PASSED                            [ 11%]
+sigra_m3/test_sigra.py::test_http[V03] PASSED                            [ 17%]
+sigra_m3/test_sigra.py::test_http[V04] PASSED                            [ 23%]
+sigra_m3/test_sigra.py::test_http[I01] PASSED                            [ 29%]
+sigra_m3/test_sigra.py::test_http[I02] PASSED                            [ 35%]
+sigra_m3/test_sigra.py::test_http[I03] PASSED                            [ 41%]
+sigra_m3/test_sigra.py::test_http[I04] PASSED                            [ 47%]
+sigra_m3/test_sigra.py::test_http[I05] PASSED                            [ 52%]
+sigra_m3/test_sigra.py::test_http[I06] PASSED                            [ 58%]
+sigra_m3/test_sigra.py::test_http[I07] PASSED                            [ 64%]
+sigra_m3/test_sigra.py::test_http[B01] PASSED                            [ 70%]
+sigra_m3/test_sigra.py::test_recuperacion PASSED                         [ 76%]
+sigra_m3/test_sigra.py::test_generacion PASSED                           [ 82%]
+sigra_m3/test_sigra.py::test_no_motor_si_invalido PASSED                 [ 88%]
+sigra_m3/test_sigra.py::test_fallo_motor_controlado PASSED               [ 94%]
+sigra_m3/test_sigra.py::test_verificador_detecta_error PASSED            [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\langsmith\_internal\_beta_decorator.py:92: 17 warnings
+  E:\CursoIA\ProyectoIA\.venv\Lib\site-packages\langsmith\_internal\_beta_decorator.py:92: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(func):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 17 passed, 17 warnings in 0.32s =======================

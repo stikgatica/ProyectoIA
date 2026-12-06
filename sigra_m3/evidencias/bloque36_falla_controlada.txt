@@ -1,0 +1,12 @@
+V01: FALLO | esperado=201 real=200
+V02: OK | esperado=200 real=200
+V03: OK | esperado=200 real=200
+V04: OK | esperado=200 real=200
+I01: OK | esperado=422 real=422
+I02: OK | esperado=422 real=422
+I03: OK | esperado=422 real=422
+I04: OK | esperado=422 real=422
+I05: OK | esperado=405 real=405
+I06: OK | esperado=404 real=404
+I07: OK | esperado=422 real=422
+B01: OK | esperado=200 real=200

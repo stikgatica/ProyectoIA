@@ -1,0 +1,26 @@
+CLIENTE EXTERNO - SIGRA
+Servidor: http://127.0.0.1:8003
+------------------------------------------------------------
+V-01: OK | esperado=200 real=200
+V-02: OK | esperado=200 real=200
+V-03: OK | esperado=200 real=200
+V-04: OK | esperado=200 real=200
+V-05: OK | esperado=200 real=200
+V-06: OK | esperado=200 real=200
+I-01: OK | esperado=422 real=422
+I-02: OK | esperado=422 real=422
+I-03: OK | esperado=422 real=422
+I-04: OK | esperado=422 real=422
+I-05: OK | esperado=422 real=422
+I-06: OK | esperado=422 real=422
+I-07: OK | esperado=422 real=422
+I-08: OK | esperado=422 real=422
+I-09: OK | esperado=422 real=422
+I-10: OK | esperado=405 real=405
+I-11: OK | esperado=404 real=404
+I-12: OK | esperado=422 real=422
+I-13: OK | esperado=422 real=422
+------------------------------------------------------------
+Total: 19
+Aprobados: 19
+Fallidos: 0
