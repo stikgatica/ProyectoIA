@@ -1,0 +1,11 @@
+VERIFICADOR DE ENTREGA - CORE 38
+------------------------------------------------------------
+PASA  ENT-1 composicion con dos servicios -> servicios ['api', 'interfaz'] con depends_on
+PASA  ENT-2 README con las secciones -> las seis secciones estan
+PASA  ENT-3 variables explicadas -> variables explicadas: ['GEMINI_API_KEY', 'SIGRA_EMBED_USD_M', 'SIGRA_INPUT_USD_M', 'SIGRA_OUTPUT_USD_M']
+PASA  ENT-4 archivos citados existen -> existen los 38 archivos comprobados
+PASA  ENT-5 puertos documentados -> puertos documentados: ['8081', '8099']
+FALLA ENT-6 verificacion cruzada registrada -> campo incompleto: Revisor; campo incompleto: Fecha; falta confirmar uso exclusivo del README; VC-1 sin resultado PASA o FALLA; VC-2 sin resultado PASA o FALLA; VC-3 sin resultado PASA o FALLA; VC-4 sin resultado PASA o FALLA; VC-5 sin resultado PASA o FALLA; VC-6 sin resultado PASA o FALLA; faltan hallazgos o declaracion Sin hallazgos
+PASA  ENT-7 sin secretos -> 5 de 5 comprobaciones cumplidas
+------------------------------------------------------------
+6 de 7 comprobaciones cumplidas

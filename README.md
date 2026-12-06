@@ -127,65 +127,147 @@ Informe tecnico: sigra_m3/bloque37_docker.md
 
 ## CORE 38 - Docker Compose
 
-### Requisitos
+## Requisitos
 
 - Python 3.14.
 - Docker Desktop con Docker Compose.
 - Git.
 - Puertos locales 8081 y 8099 disponibles.
 
-### Preparacion desde Git Bash
+Compruebe las herramientas:
+
+    python --version
+    docker compose version
+    git --version
+
+## Configuración
+
+Desde la raíz del repositorio, en Git Bash:
 
     python -m venv .venv
     source .venv/Scripts/activate
     python -m pip install -r requirements-dev.txt
     python generar_secreto.py
 
-Si ya existe un entorno virtual operativo, se puede
-reutilizar sin recrearlo.
+Si ya existe un entorno virtual operativo, puede reutilizarlo.
 
-El secreto generado es ficticio, local y exclusivo
-para la demostracion de Docker Compose.
+El generador crea un secreto ficticio local.
+No debe compartirse ni incorporarse a Git.
 
-### Validacion de configuracion
+La configuración de Compose utiliza:
+
+- SIGRA_MODO: simulado.
+- SIGRA_FORMATO: directo.
+- API_URL: http://api:8000, dirección interna.
+
+Estas variables están declaradas en compose.yaml.
+
+El archivo .env.example conserva las variables del Gate 2:
+
+- GEMINI_API_KEY: credencial personal de Gemini.
+- SIGRA_EMBED_USD_M: tarifa estimada de embeddings.
+- SIGRA_INPUT_USD_M: tarifa estimada de entrada.
+- SIGRA_OUTPUT_USD_M: tarifa estimada de salida.
+
+El despliegue simulado no necesita una clave de Gemini
+ni requiere crear un archivo .env.
+
+## Cómo arrancar
+
+Desde la raíz del repositorio:
 
     docker compose config --quiet
-    python verificar_compose.py
-
-### Construccion y arranque
-
     docker compose up -d --build --wait
-    docker compose ps
 
-### Acceso
+Direcciones disponibles:
 
 - Interfaz: http://127.0.0.1:8081
 - API: http://127.0.0.1:8099/docs
-- Salud: http://127.0.0.1:8099/salud
+- Salud API: http://127.0.0.1:8099/salud
 
-### Verificacion dinamica
+## Cómo comprobar que funciona
 
+    docker compose ps
+
+Los dos servicios deben aparecer como healthy.
+
+Abra http://127.0.0.1:8081 y pregunte:
+
+¿Cómo calculo el promedio?
+
+Debe aparecer una respuesta matemática acompañada
+de la fuente promedio.md y un identificador de traza.
+
+Verificación de los Dockerfiles:
+
+    python verificar_dockerfile.py
+    python verificar_dockerfile.py interfaz/Dockerfile
+
+Resultado esperado: 7/7 en cada uno.
+
+Verificación de la composición activa:
+
+    python verificar_compose.py
     python verificar_compose_dinamico.py
 
-### Detener SIGRA
+Resultado esperado: 6/6 en cada uno.
+
+Verificación de secretos:
+
+    python buscar_secretos.py sigra-m3-api:0.1.0
+    python buscar_secretos.py sigra-m3-interfaz:0.1.0
+
+Resultado esperado: 5/5 en cada imagen.
+
+Verificación integral del despliegue:
+
+    python verificar_stack.py
+
+Resultado esperado: 7/7.
+Este verificador arranca SIGRA, comprueba sus servicios
+y detiene la composición al finalizar.
+
+Verificación de la entrega:
+
+    python verificar_entrega.py
+
+Resultado esperado: 7/7 una vez realizada y
+documentada la revisión cruzada.
+
+## Cómo detener
 
     docker compose down
 
-Este comando afecta al proyecto Compose de SIGRA,
-no al proyecto independiente de la profesora.
+Compruebe que no quedan contenedores de SIGRA:
 
-### Seguridad
+    docker compose ps -a
 
-- No incorporar .secrets/ al repositorio.
-- No utilizar credenciales reales en la demostracion.
-- El secreto se monta exclusivamente en la API.
-- Ambos servicios se ejecutan sin privilegios root.
-- Los puertos publicados se limitan a localhost.
-- El motor opera en modo simulado.
+Estos comandos afectan únicamente al proyecto
+Compose de SIGRA.
 
-Informe tecnico: sigra_m3/bloque38_compose.md
+## Problemas frecuentes
 
-Revision cruzada: REVISION_CRUZADA.md
+- Puerto ocupado: comprobar con docker ps qué
+  contenedor utiliza el puerto 8081 o 8099.
+- Secreto local ausente: ejecutar generar_secreto.py
+  antes de levantar la composición.
+- Servicio no saludable: ejecutar docker compose logs api
+  o docker compose logs interfaz.
+- Error HTTP 503 en la interfaz: comprobar que
+  la API esté disponible.
+- Error HTTP 422: revisar los datos enviados.
+  El curso debe estar entre 1 y 8.
+- La respuesta indica información insuficiente:
+  la pregunta puede estar fuera del corpus simulado.
+
+## Verificación cruzada
+
+Registro oficial: docs/verificacion_cruzada.md.
+
+Informe técnico: sigra_m3/bloque38_compose.md.
+
+La validación local anterior se conserva en
+REVISION_CRUZADA.md como evidencia histórica.
 
 ## Bloque 39 - Pruebas parciales
 

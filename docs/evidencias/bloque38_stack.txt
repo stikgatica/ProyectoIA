@@ -1,0 +1,15 @@
+VERIFICADOR INTEGRAL DEL STACK SIGRA
+------------------------------------------------------------
+PASA  ST-1 configuracion y arranque
+PASA  ST-2 servicios saludables
+PASA  ST-3 comunicacion interna
+PASA  ST-4 consulta integrada E2E
+  Matriz HTTP API: 19/19
+  Curso invalido desde interfaz: 422
+PASA  ST-5 contratos HTTP
+  Imagen inspeccionada: sigra-m3-api:0.1.0
+  Imagen inspeccionada: sigra-m3-interfaz:0.1.0
+PASA  ST-6 seguridad de servicios e imagenes
+PASA  ST-7 apagado limpio
+------------------------------------------------------------
+7 de 7 comprobaciones cumplidas
