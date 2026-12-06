@@ -1,0 +1,10 @@
+VERIFICADOR DEL REGISTRO - SIGRA
+------------------------------------------------------------
+PASA  REG-1 estructura del registro -> zona automática y tres secciones manuales
+PASA  REG-2 secciones manuales escritas -> las tres secciones están escritas
+FALLA REG-3 commit vigente -> el código cambió después de aa65fb3: ['escenarios.py']
+PASA  REG-4 cifras coherentes con la tabla -> 2 de 2; 119 pruebas pasan
+PASA  REG-5 respaldos declarados -> no se usó ningún respaldo
+PASA  REG-6 sin secretos -> ningún secreto detectado
+------------------------------------------------------------
+5 de 6 comprobaciones cumplidas

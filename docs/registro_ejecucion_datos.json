@@ -1,0 +1,65 @@
+{
+  "proyecto": "SIGRA",
+  "fecha_utc": "2026-12-06T23:09:41.558554+00:00",
+  "commit": "aa65fb368e6ed0def679bbbc38def9c0d39a7188",
+  "estado_codigo": "sin cambios",
+  "modo_modelo": "simulado",
+  "formato": "directo",
+  "docker": "Docker version 29.10.1, build c48360f",
+  "compose": "Docker Compose version v5.8.1",
+  "escenarios": [
+    {
+      "id": "E-01",
+      "descripcion": "Fracciones equivalentes",
+      "entrada": {
+        "pregunta": "Como obtengo una fraccion equivalente?",
+        "curso": 5,
+        "k": 3
+      },
+      "ruta": "http://127.0.0.1:8081/consultar",
+      "metodo": "POST",
+      "cumple": true,
+      "estado_http": 200,
+      "latencia_http_ms": 9.998,
+      "salida": {
+        "respuesta": "Multiplico o divido numerador y denominador por el mismo número distinto de cero. Por ejemplo, 2/3 y 4/6 son equivalentes. [1]",
+        "fuentes": [
+          "fracciones.md"
+        ],
+        "trace_id": "trace-41c4c2a7248d495089cd7daa19fc183b",
+        "latencia_ms": 0.05,
+        "modo": "simulado",
+        "formato": "directo",
+        "uso": null
+      }
+    },
+    {
+      "id": "E-02",
+      "descripcion": "Consulta sin cobertura",
+      "entrada": {
+        "pregunta": "Cual es la capital de Marte?",
+        "curso": 5,
+        "k": 3
+      },
+      "ruta": "http://127.0.0.1:8081/consultar",
+      "metodo": "POST",
+      "cumple": true,
+      "estado_http": 200,
+      "latencia_http_ms": 5.422,
+      "salida": {
+        "respuesta": "No tengo información suficiente en el contexto disponible.",
+        "fuentes": [],
+        "trace_id": "trace-6951e3a33b9c4db2b97b3d95826b41a3",
+        "latencia_ms": 0.036,
+        "modo": "simulado",
+        "formato": "directo",
+        "uso": null
+      }
+    }
+  ],
+  "pruebas": {
+    "pasan": 119,
+    "fallan": 0,
+    "codigo_salida": 0
+  }
+}

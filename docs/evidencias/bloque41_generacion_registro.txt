@@ -1,0 +1,7 @@
+OK: registro automatico generado
+Commit: aa65fb368e6ed0def679bbbc38def9c0d39a7188
+Escenarios: 2/2
+Pruebas aprobadas: 119
+Documento: docs\registro_ejecucion.md
+Datos: docs\registro_ejecucion_datos.json
+Secciones manuales conservadas

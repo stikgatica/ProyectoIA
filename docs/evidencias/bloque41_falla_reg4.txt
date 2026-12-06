@@ -1,0 +1,10 @@
+VERIFICADOR DEL REGISTRO - SIGRA
+------------------------------------------------------------
+PASA  REG-1 estructura del registro -> zona automática y tres secciones manuales
+PASA  REG-2 secciones manuales escritas -> las tres secciones están escritas
+PASA  REG-3 commit vigente -> aa65fb3 sigue siendo el código actual
+FALLA REG-4 cifras coherentes con la tabla -> la tabla suma 1 de 2, la cifra dice 2 de 2
+PASA  REG-5 respaldos declarados -> no se usó ningún respaldo
+PASA  REG-6 sin secretos -> ningún secreto detectado
+------------------------------------------------------------
+5 de 6 comprobaciones cumplidas

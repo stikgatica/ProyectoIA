@@ -1,0 +1,16 @@
+VERIFICADOR DE EJECUCION COMPLETA
+------------------------------------------------------------
+PASA  EJ-1 servicios saludables
+PASA  EJ-2 comunicacion interna
+  PASA E-01 Fracciones equivalentes
+  PASA E-02 Consulta sin cobertura
+  Escenarios: 2 de 2 cumplidos
+PASA  EJ-3 escenarios funcionales
+  Matriz HTTP API: 19/19
+  Curso invalido desde interfaz: 422
+PASA  EJ-4 contratos HTTP
+  Imagen inspeccionada: sigra-m3-api:0.1.0
+  Imagen inspeccionada: sigra-m3-interfaz:0.1.0
+PASA  EJ-5 seguridad y secretos
+------------------------------------------------------------
+5 de 5 comprobaciones cumplidas
