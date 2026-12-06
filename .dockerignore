@@ -1,0 +1,33 @@
+# Excluir todo por defecto
+**
+
+# Permitir la receta y las dependencias
+!Dockerfile
+!.dockerignore
+!requirements.txt
+
+# Permitir solo el servicio FastAPI
+!servicio/
+servicio/**
+!servicio/__init__.py
+!servicio/main.py
+
+# Permitir solo el motor y la API de SIGRA
+!sigra_m3/
+sigra_m3/**
+!sigra_m3/__init__.py
+!sigra_m3/api.py
+!sigra_m3/motor.py
+
+# Exclusiones sensibles explicitas
+.env
+.git
+.venv
+.venv-viejo
+credenciales.json
+**/.env*
+**/credenciales.json
+**/__pycache__
+**/*.pyc
+tests
+docs

@@ -1,0 +1,44 @@
+uid=10001(app) gid=10001(app) groups=10001(app)
+Estado: running | Salud: healthy
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55882 - "GET /salud HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36176 - "GET /docs?utm_source=chatgpt.com HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36176 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55902 - "GET /salud HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44570 - "GET /salud HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44602 - "GET /salud HTTP/1.1" 200 OK
+INFO:     172.17.0.1:33976 - "GET /salud HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33418 - "GET /salud HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33444 - "GET /salud HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35370 - "GET /salud HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36042 - "POST /consultas_v2 HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36042 - "POST /consultas_v2 HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36042 - "POST /consultas_v2 HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36042 - "POST /consultas_v2 HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36042 - "GET /salud HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36042 - "POST /consultas_v2 HTTP/1.1" 200 OK
+INFO:     172.17.0.1:36042 - "POST /consultas_v2 HTTP/1.1" 422 Unprocessable Content
+INFO:     172.17.0.1:36042 - "POST /consultas_v2 HTTP/1.1" 422 Unprocessable Content
+INFO:     172.17.0.1:36042 - "POST /consultas_v2 HTTP/1.1" 422 Unprocessable Content
+INFO:     172.17.0.1:36042 - "POST /consultas_v2 HTTP/1.1" 422 Unprocessable Content
+INFO:     172.17.0.1:36042 - "POST /consultas_v2 HTTP/1.1" 422 Unprocessable Content
+INFO:     172.17.0.1:36042 - "POST /consultas_v2 HTTP/1.1" 422 Unprocessable Content
+INFO:     172.17.0.1:36042 - "POST /consultas_v2 HTTP/1.1" 422 Unprocessable Content
+INFO:     172.17.0.1:36042 - "POST /consultas_v2 HTTP/1.1" 422 Unprocessable Content
+INFO:     172.17.0.1:36042 - "POST /consultas_v2 HTTP/1.1" 422 Unprocessable Content
+INFO:     172.17.0.1:36042 - "GET /consultas_v2 HTTP/1.1" 405 Method Not Allowed
+INFO:     172.17.0.1:36042 - "GET /no-existe HTTP/1.1" 404 Not Found
+INFO:     172.17.0.1:36042 - "POST /consultas_v2 HTTP/1.1" 422 Unprocessable Content
+INFO:     172.17.0.1:36042 - "POST /consultas_v2 HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:55010 - "GET /salud HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55024 - "GET /salud HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44206 - "GET /salud HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44242 - "GET /salud HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60564 - "GET /salud HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60598 - "GET /salud HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60376 - "GET /salud HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60400 - "GET /salud HTTP/1.1" 200 OK
+{'.env': False, 'credenciales.json': False, '.git': False, '.venv': False}

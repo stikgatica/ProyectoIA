@@ -1,0 +1,49 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.falla
+#1 transferring dockerfile: 630B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.14.8-slim
+#2 DONE 0.8s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 530B done
+#3 DONE 0.0s
+
+#4 [1/7] FROM docker.io/library/python:3.14.8-slim@sha256:fbecd461fc72d21b2143c6eaba25143738079154a6d0ea3da3aec724f50eed4a
+#4 resolve docker.io/library/python:3.14.8-slim@sha256:fbecd461fc72d21b2143c6eaba25143738079154a6d0ea3da3aec724f50eed4a 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 278B done
+#5 DONE 0.0s
+
+#6 [4/7] RUN pip install --no-cache-dir -r requirements.txt
+#6 CACHED
+
+#7 [6/7] COPY sigra_m3/ sigra_m3/
+#7 CACHED
+
+#8 [2/7] WORKDIR /app
+#8 CACHED
+
+#9 [5/7] COPY servicio/ servicio/
+#9 CACHED
+
+#10 [3/7] COPY requirements.txt .
+#10 CACHED
+
+#11 [7/7] RUN useradd --create-home --uid 10001 app
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:65408a4a0186b07ea66837a2127fd4ff555e9a56a82bbe51dd6c80a1e123454d 0.0s done
+#12 exporting config sha256:df994cc33643831e71eb59377d3605f07ece21cbba7bbd373ded89afab630df7
+#12 exporting config sha256:df994cc33643831e71eb59377d3605f07ece21cbba7bbd373ded89afab630df7 0.0s done
+#12 exporting attestation manifest sha256:e0476fe18c13a8fe16738ba4afcaf3d25248e6b52d80fb4d2603002c23d4bca0 0.0s done
+#12 exporting manifest list sha256:2177180578587e049759e5c6d966535013e03335590c6e65c4ca676ab1f4b5a0 0.0s done
+#12 naming to docker.io/library/sigra-m3-api:0.1.0-falla done
+#12 unpacking to docker.io/library/sigra-m3-api:0.1.0-falla done
+#12 DONE 0.1s

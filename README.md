@@ -12,7 +12,7 @@ Si desea ejecutar **Gate 2**, siga la sección «Cómo instalar y ejecutar SIGRA
 4. Abra el proyecto en Visual Studio Code con `code .`.
 5. En el terminal del proyecto, cree el entorno virtual con `py -m venv .venv`.
 6. Active el entorno con `source .venv/Scripts/activate`.
-7. Para reproducir la etapa inicial del proyecto, instale sus dependencias con `python -m pip install -r requirements.txt`.
+7. Para reproducir la etapa inicial del proyecto, instale sus dependencias con `python -m pip install -r requirements-gate2.txt`.
 8. Si todavía no existe `.env`, créelo con `test -f .env || cp .env.example .env`.
 9. Abra `.env` en Visual Studio Code, agregue su propia `GEMINI_API_KEY` y guarde el archivo. No suba la clave al repositorio.
 10. Puede ejecutar los ejemplos de esta etapa con `python src/consumir_gemini.py` o `python src/consistencia.py`.
@@ -25,7 +25,7 @@ Si desea ejecutar **Gate 2**, siga la sección «Cómo instalar y ejecutar SIGRA
 4. Abra el proyecto en Visual Studio Code utilizando `code .`.
 5. Cree el entorno virtual de Python utilizando `py -m venv .venv`.
 6. Active el entorno virtual utilizando `source .venv/Scripts/activate`.
-7. Instale las dependencias de esta etapa utilizando `python -m pip install -r requirements_practicas_sigra.txt`. Para Gate 2 utilice este archivo; `requirements.txt` corresponde a la etapa inicial del proyecto y contiene otra versión de `google-genai`.
+7. Instale las dependencias de esta etapa utilizando `python -m pip install -r requirements_practicas_sigra.txt`. Para Gate 2 utilice este archivo; `requirements-gate2.txt` conserva las dependencias anteriores del proyecto y contiene otra versión de `google-genai`.
 8. Si todavía no existe el archivo `.env`, créelo utilizando `test -f .env || cp .env.example .env`. Abra el archivo en Visual Studio Code, agregue su clave `GEMINI_API_KEY` y guarde los cambios. No suba `.env` a GitHub.
 9. Indexe los textos de práctica de SIGRA utilizando `python -m src.gate2_sigra indexar`.
 10. Ejecute nuevamente `python -m src.gate2_sigra indexar` para comprobar que el índice se reutiliza sin agregar fragmentos duplicados.
@@ -54,7 +54,9 @@ El costo mostrado por el programa es una **estimación**, no un cobro facturado.
 - `data/sigra/corpus_practica/`: textos demostrativos utilizados para comprobar el RAG.
 - `docs/`: documentación técnica y evidencias de ejecución.
 - `tests/`: pruebas automatizadas.
-- `requirements.txt`: dependencias de la etapa inicial.
+- `requirements-gate2.txt`: respaldo de dependencias anteriores.
+- `requirements.txt`: dependencias de ejecucion de la API simulada.
+- `requirements-dev.txt`: dependencias de desarrollo y pruebas HTTP.
 - `requirements_practicas_sigra.txt`: dependencias utilizadas para las prácticas de SIGRA y Gate 2.
 - `.env.example`: plantilla de variables de entorno sin claves reales.
 - `.gitignore`: archivos locales que no deben subirse, como `.env`, `.venv`, el índice generado y el log de Gate 2.
@@ -86,3 +88,39 @@ El costo mostrado por el programa es una **estimación**, no un cobro facturado.
 - Esperas observadas: 2.1 s y 4.2 s mediante backoff exponencial con jitter.
 - Costo total registrado en ese ensayo: $0.00710.
 - Resultado: las peticiones terminaron con éxito tras los reintentos.
+## Modulo 3 - SIGRA en Docker
+
+### Dependencias de desarrollo
+
+    python -m pip install -r requirements-dev.txt
+
+### Construccion de la imagen
+
+    docker build -t sigra-m3-api:0.1.0 .
+
+### Ejecucion del contenedor
+
+    docker run -d --rm --name sigra-m3-prueba -p 127.0.0.1:8099:8000 sigra-m3-api:0.1.0
+
+### Documentacion Swagger
+
+http://127.0.0.1:8099/docs
+
+### Detener el contenedor
+
+    docker stop sigra-m3-prueba
+
+### Verificacion automatizada
+
+    python verificar_dockerfile.py
+    python verificar_imagen.py
+
+El verificador dinamico requiere que el puerto 8099
+este disponible.
+
+La imagen funciona en modo simulado y no requiere
+credenciales de Gemini.
+
+Para Gate 2 se mantiene requirements_practicas_sigra.txt.
+
+Informe tecnico: sigra_m3/bloque37_docker.md

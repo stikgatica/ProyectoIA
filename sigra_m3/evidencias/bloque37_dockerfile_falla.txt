@@ -1,0 +1,14 @@
+PASA  DF-1 imagen base con version fija -> imagen base python:3.14.8-slim
+PASA  DF-2 dependencias antes del codigo -> requirements, pip install y despues el codigo
+PASA  DF-3 el servicio escucha hacia afuera -> el comando escucha en 0.0.0.0
+FALLA DF-4 usuario sin privilegios -> no hay USER: corre como root
+PASA  DF-5 sin secretos en la imagen -> ningun ENV ni ARG con nombre de secreto
+PASA  DF-6 .dockerignore con lo sensible -> excluye .env, .git, .venv y credenciales.json
+PASA  DF-7 comprobacion de salud -> HEALTHCHECK declarado
+
+6 de 7 reglas cumplidas
+
+Codigo de salida del verificador: 1
+OK: defecto detectado correctamente.
+OK: Dockerfile original intacto.
+OK: copia temporal eliminada.

@@ -1,0 +1,14 @@
+VERIFICADOR DE IMAGEN SIGRA
+Imagen: sigra-m3-api:0.1.0
+Contenedor: sigra-verificacion-357b4ec6
+Servidor: http://127.0.0.1:8099
+------------------------------------------------------------
+PASA  IMG-1 la imagen existe -> sigra-m3-api:0.1.0
+PASA  IMG-2 responde /salud -> /salud en modo simulado
+PASA  IMG-3 no corre como root -> UID=10001
+PASA  IMG-4 sin archivos sensibles -> Archivos encontrados: []
+PASA  IMG-5 la tabla de casos pasa -> 19 de 19 casos
+PASA  IMG-6 el contenedor esta sano -> healthy
+OK: contenedor temporal eliminado
+------------------------------------------------------------
+6 de 6 comprobaciones cumplidas
