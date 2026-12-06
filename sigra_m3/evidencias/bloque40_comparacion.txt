@@ -1,0 +1,13 @@
+COMPARACION DE EJECUCIONES - BLOQUE 40
+--------------------------------------------------
+PASA: cambio de formato detectado.
+PASA: contenido matematico conservado.
+PASA: fuentes conservadas.
+PASA: consulta sin cobertura controlada.
+PASA: cuatro trazas independientes.
+PASA: latencias validas.
+--------------------------------------------------
+Formato directo: 0.149 ms
+Formato pista: 0.315 ms
+
+RESULTADO: 6/6 comprobaciones aprobadas.

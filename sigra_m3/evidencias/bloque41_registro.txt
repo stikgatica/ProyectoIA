@@ -1,0 +1,12 @@
+REGISTRO DE EJECUCION - SIGRA
+--------------------------------------------------
+Commit base: 88e48951ed3c4cce4c78231e1f0031cca4f22670
+Archivos de codigo: 10
+Casos registrados: 4
+--------------------------------------------------
+E2E-01-A | directo | 0.149 ms
+E2E-01-B | pista | 0.315 ms
+E2E-02-A | directo | 0.101 ms
+E2E-02-B | pista | 0.058 ms
+--------------------------------------------------
+OK: bloque41_ejecucion.json

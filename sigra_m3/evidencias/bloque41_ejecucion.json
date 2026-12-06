@@ -1,0 +1,195 @@
+{
+    "version_registro": "1.0",
+    "proyecto": "SIGRA",
+    "bloque": 41,
+    "fecha_ejecucion": "2026-12-06",
+    "fecha_registro_utc": "2026-12-06T23:00:27.235762+00:00",
+    "commit_base": "88e48951ed3c4cce4c78231e1f0031cca4f22670",
+    "huellas_codigo": {
+        "sigra_m3/api.py": "88bcbec1488e6dc9d4a05bc7839181bb5b5c20db2811c4bfec53cdc6641a385c",
+        "sigra_m3/motor.py": "4edd850e43630f9b4b1a8461b0f9a330f5d6e481d36e95bbf3588cc5f43c7c51",
+        "servicio/main.py": "ab802457d7f6056168a6a4bb6f2d9785da44804a30c8d8c633f31bb6574986c2",
+        "interfaz/main.py": "26ae07feea783f7d816e35dae05c499c91572e8c7249943509f5b4aa86bce3af",
+        "interfaz/index.html": "f34bee09e2d40c3a7db236a17c3ad5da24df4515f739fbaaf15da52db115e59f",
+        "compose.yaml": "49ce4168400e5ceee8a329866d880c1b685f07001fdeea1a615d732fda974ab0",
+        "Dockerfile": "9d8b455e1ef8b63cf99099deacc6c9dfc5db685c47ec7504c1b6310e3aec651d",
+        "interfaz/Dockerfile": "4cba9e864a6f98ca29c5618efdcc5d5cfd2609a3e74b089222eccffd833a2307",
+        "requirements.txt": "306b308343bf7765998062dba6c40c6971d664b3e0cf2923804d9a07d1e4ff75",
+        "interfaz/requirements.txt": "a84a95ebb5cc554edab492a169afd974a789544501b996938138a80daf50e13c"
+    },
+    "entorno": {
+        "orquestador": "Docker Compose",
+        "imagen_api": "sigra-m3-api:0.1.0",
+        "imagen_interfaz": "sigra-m3-interfaz:0.1.0",
+        "url_interfaz": "http://127.0.0.1:8081",
+        "url_api": "http://127.0.0.1:8099",
+        "version_docker_al_registrar": "Docker version 29.10.1, build c48360f",
+        "version_compose_al_registrar": "Docker Compose version v5.8.1"
+    },
+    "prompt": {
+        "aplica_llm": false,
+        "tipo": "generacion simulada determinista",
+        "version_codigo": "88e48951ed3c4cce4c78231e1f0031cca4f22670"
+    },
+    "mediciones": {
+        "unidad": "ms",
+        "alcance": "latencia del motor",
+        "latencia_http": null,
+        "estado_http_exacto_registrado": false
+    },
+    "casos": [
+        {
+            "id": "E2E-01-A",
+            "metodo": "POST",
+            "ruta": "/consultar",
+            "configuracion": {
+                "SIGRA_MODO": "simulado",
+                "SIGRA_FORMATO": "directo"
+            },
+            "entrada": {
+                "pregunta": "Como obtengo una fraccion equivalente?",
+                "curso": 5,
+                "k": 3
+            },
+            "salida": {
+                "respuesta": "Multiplico o divido numerador y denominador por el mismo número distinto de cero. Por ejemplo, 2/3 y 4/6 son equivalentes. [1]",
+                "fuentes": [
+                    "fracciones.md"
+                ],
+                "trace_id": "trace-5023d6a91dd24e619cd86c8795b135a4",
+                "latencia_ms": 0.149,
+                "modo": "simulado",
+                "formato": "directo",
+                "uso": null
+            },
+            "resultado_esperado": {
+                "fuentes": [
+                    "fracciones.md"
+                ],
+                "contenido": "Fracciones equivalentes"
+            },
+            "evidencia_entrada": {
+                "archivo": "sigra_m3/evidencias/bloque40_entrada.json",
+                "sha256": "f0d722a06cdeaa9f65629b18ac20812397047177b111239699ffee1e1c9b5557"
+            },
+            "evidencia_salida": {
+                "archivo": "sigra_m3/evidencias/bloque40_directo.json",
+                "sha256": "d68a16a568cd3559076224a032446a17174398387bc5f96fa9b0513c9df9d366"
+            }
+        },
+        {
+            "id": "E2E-01-B",
+            "metodo": "POST",
+            "ruta": "/consultar",
+            "configuracion": {
+                "SIGRA_MODO": "simulado",
+                "SIGRA_FORMATO": "pista"
+            },
+            "entrada": {
+                "pregunta": "Como obtengo una fraccion equivalente?",
+                "curso": 5,
+                "k": 3
+            },
+            "salida": {
+                "respuesta": "Pista: Multiplico o divido numerador y denominador por el mismo número distinto de cero. Por ejemplo, 2/3 y 4/6 son equivalentes. [1]",
+                "fuentes": [
+                    "fracciones.md"
+                ],
+                "trace_id": "trace-fdf537fd112d4d4fb1b5581f4b2dbef4",
+                "latencia_ms": 0.315,
+                "modo": "simulado",
+                "formato": "pista",
+                "uso": null
+            },
+            "resultado_esperado": {
+                "fuentes": [
+                    "fracciones.md"
+                ],
+                "contenido": "Fracciones equivalentes"
+            },
+            "evidencia_entrada": {
+                "archivo": "sigra_m3/evidencias/bloque40_entrada.json",
+                "sha256": "f0d722a06cdeaa9f65629b18ac20812397047177b111239699ffee1e1c9b5557"
+            },
+            "evidencia_salida": {
+                "archivo": "sigra_m3/evidencias/bloque40_pista.json",
+                "sha256": "5d4d8c3eda0819c6c25274b780b9568d6f4eb98d813e7a36be6d886293f160e0"
+            }
+        },
+        {
+            "id": "E2E-02-A",
+            "metodo": "POST",
+            "ruta": "/consultar",
+            "configuracion": {
+                "SIGRA_MODO": "simulado",
+                "SIGRA_FORMATO": "directo"
+            },
+            "entrada": {
+                "pregunta": "Cual es la capital de Marte?",
+                "curso": 5,
+                "k": 3
+            },
+            "salida": {
+                "respuesta": "No tengo información suficiente en el contexto disponible.",
+                "fuentes": [],
+                "trace_id": "trace-621ebfd6a1dc47ceaa3f1e45d73e42c4",
+                "latencia_ms": 0.101,
+                "modo": "simulado",
+                "formato": "directo",
+                "uso": null
+            },
+            "resultado_esperado": {
+                "fuentes": [],
+                "contenido": "Informacion insuficiente"
+            },
+            "evidencia_entrada": {
+                "archivo": "sigra_m3/evidencias/bloque40_entrada_borde.json",
+                "sha256": "8e94c44dea7925e11e3ceff5cdcd3090425ae27b6fc320f16d380bf1d9489e1f"
+            },
+            "evidencia_salida": {
+                "archivo": "sigra_m3/evidencias/bloque40_borde_directo.json",
+                "sha256": "62fa0406f3e1b73067f2c2cc03184a9bc01669b9cf9ad72d93aa28d3a6c74776"
+            }
+        },
+        {
+            "id": "E2E-02-B",
+            "metodo": "POST",
+            "ruta": "/consultar",
+            "configuracion": {
+                "SIGRA_MODO": "simulado",
+                "SIGRA_FORMATO": "pista"
+            },
+            "entrada": {
+                "pregunta": "Cual es la capital de Marte?",
+                "curso": 5,
+                "k": 3
+            },
+            "salida": {
+                "respuesta": "No tengo información suficiente en el contexto disponible.",
+                "fuentes": [],
+                "trace_id": "trace-4be310a65e52427591d5512928e1a6c9",
+                "latencia_ms": 0.058,
+                "modo": "simulado",
+                "formato": "pista",
+                "uso": null
+            },
+            "resultado_esperado": {
+                "fuentes": [],
+                "contenido": "Informacion insuficiente"
+            },
+            "evidencia_entrada": {
+                "archivo": "sigra_m3/evidencias/bloque40_entrada_borde.json",
+                "sha256": "8e94c44dea7925e11e3ceff5cdcd3090425ae27b6fc320f16d380bf1d9489e1f"
+            },
+            "evidencia_salida": {
+                "archivo": "sigra_m3/evidencias/bloque40_borde_pista.json",
+                "sha256": "71b2d39213220febe0f777bde3b7385125ba347128d9c3fb26c06cd74ba198d2"
+            }
+        }
+    ],
+    "evidencia_comparacion": {
+        "archivo": "sigra_m3/evidencias/bloque40_comparacion.txt",
+        "sha256": "94a7d60d03607d8246c6bf06096893d2136a8a75424c6305deb5685400215482"
+    },
+    "observaciones_manuales": "sigra_m3/bloque41_evidencia.md"
+}

@@ -209,3 +209,49 @@ Resultados verificados al 2026-12-06:
 - Regresion integral: 119/119.
 
 Informe: sigra_m3/bloque39_pruebas_parciales.md
+
+## Bloque 40 - Ejecucion completa
+
+Se verifico el flujo integrado de SIGRA mediante
+Docker Compose utilizando datos sinteticos.
+
+Configuraciones evaluadas:
+
+- SIGRA_FORMATO=directo.
+- SIGRA_FORMATO=pista.
+
+Se mantuvieron las mismas entradas y el modo simulado.
+
+Resultados:
+
+- Cuatro consultas ejecutadas correctamente.
+- Comparacion automatizada: 6/6.
+- Fuentes matematicas conservadas.
+- Caso sin cobertura controlado.
+- Configuracion original restaurada.
+
+Informe: sigra_m3/bloque40_ejecucion_completa.md
+
+## CORE 41 - Registro de ejecucion completa
+
+Verificar la aplicacion:
+
+    python verificar_ejecucion.py
+
+Generar el registro sobre codigo confirmado:
+
+    python registrar_ejecucion.py
+
+Verificar el registro:
+
+    python verificar_registro.py
+
+Archivos principales:
+
+- escenarios.py
+- docs/bitacora_ajustes.md
+- docs/registro_ejecucion.md
+- docs/registro_ejecucion_datos.json
+
+La ejecucion utiliza el motor simulado
+deliberadamente, sin respaldo automatico.
