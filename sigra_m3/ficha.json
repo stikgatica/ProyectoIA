@@ -1,0 +1,29 @@
+{
+  "proyecto": "SIGRA - MVP de reforzamiento matemático",
+  "problema": "Un estudiante de enseñanza básica necesita apoyo para resolver dudas de matemática de manera inmediata, comprensible y con referencia a contenidos verificables.",
+  "usuarios": ["Estudiante de 1° a 8° básico (caso sintético)", "Docente que supervisa el reforzamiento"],
+  "alcance": ["Recibir pregunta, curso y k por HTTP", "Consultar corpus didáctico de práctica", "Devolver respuesta, fuentes, modo y traza", "Validar entradas y manejar errores", "Demostración local en dos servicios"],
+  "exclusiones": ["Datos personales de estudiantes", "Calificaciones oficiales", "Cobertura curricular completa", "Autenticación y despliegue productivo", "Personalización por nivel y memoria de sesiones en esta API"],
+  "arquitectura": "Navegador -> interfaz FastAPI POST /preguntar -> API FastAPI POST /consultas_v2 -> validación Pydantic -> adaptador -> doble simulado o RAG Gate 2 -> JSON con respuesta, fuentes, latencia y traza",
+  "requisitos": [
+    {"id":"RF01","descripcion":"Recibir preguntas con curso 1 a 8 y k 1 a 5","criterio":"4 consultas válidas 200; 5 entradas inválidas o más con el estado esperado","pruebas":["V01","V02","V03","V04","I01","I02","I03","I04","I05","I06","I07"]},
+    {"id":"RF02","descripcion":"Entregar respuesta y fuente pertinente o reconocer ausencia de contexto","criterio":"Consultas de fracciones, perímetro y promedio incluyen fragmento y fuente; fuera de alcance no devuelve fuentes","pruebas":["V01","V02","V03","V04"]},
+    {"id":"RF03","descripcion":"Exponer consulta mediante interfaz web","criterio":"POST /preguntar reenvía la misma entrada y conserva respuesta HTTP 200","pruebas":["T40"]},
+    {"id":"RNF01","descripcion":"Validar y proteger la entrada antes de invocar el motor","criterio":"Entrada inválida no invoca el motor y fallo interno no expone detalles","pruebas":["test_no_motor_si_invalido","test_fallo_motor_controlado"]},
+    {"id":"RNF02","descripcion":"Trazabilidad reproducible","criterio":"Dos iteraciones incluyen trace_id, fuente, latencia y configuración; evidencia incompleta rechazada","pruebas":["T40","T41"]},
+    {"id":"RNF03","descripcion":"Latencia de demostración local","criterio":"En modo simulado, ambas consultas completas por interfaz deben tardar menos de 1000 ms en entorno local sin proveedor externo","pruebas":["T40"]},
+    {"id":"RNF04","descripcion":"Contenedores y secretos","criterio":"Dos servicios disponibles en localhost, imagen versionada, dependencia declarada, sin .env ni claves en el contexto","pruebas":["VC1","VC2","VC3","VC4","VC5","VC6"]}
+  ],
+  "hitos": [
+    {"id":"H1","bloques":"33-34","depende":[],"evidencia":"Ficha y criterios revisados"},
+    {"id":"H2","bloques":"35-36","depende":["H1"],"evidencia":"Swagger, suite interna y HTTP externa"},
+    {"id":"H3","bloques":"37-38","depende":["H2"],"evidencia":"Docker, Compose y revisión cruzada"},
+    {"id":"H4","bloques":"39-40","depende":["H2","H3"],"evidencia":"Pruebas parciales y comparación de dos iteraciones"},
+    {"id":"H5","bloques":"41","depende":["H4"],"evidencia":"Registro y verificador de evidencia"}
+  ],
+  "hallazgos_revision_tecnica": [
+    {"hallazgo":"La API del ejemplo usa datos de ventas, no contenido matemático.","decision":"Crear un adaptador y conservar intacto el material de la profesora."},
+    {"hallazgo":"Una respuesta simulada puede confundirse con una consulta real.","decision":"Incluir modo, fuente y traza; separar evidencias y usar el modo simulado en Docker."}
+  ],
+  "revision_cruzada": {"estado":"pendiente","revisor":"","hallazgos":[]}
+}
