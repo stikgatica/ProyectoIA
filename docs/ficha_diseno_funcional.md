@@ -69,7 +69,7 @@ Diagrama de referencia: diagrama_sigram3.png.
 - CA-02 (RF-01): Al enviar curso "quinto", curso 9, curso 0, k 6 o una pregunta vacía, la API devuelve HTTP 422 en cada caso.
 - CA-03 (RF-02): En modo simulado, al consultar por fracciones equivalentes, la respuesta contiene "2/3" y "4/6", y fuentes incluye "fracciones.md".
 - CA-04 (RF-02): En modo simulado, al preguntar "¿Cuál es la capital de Japón?", responde "No tengo información suficiente en el contexto disponible." y devuelve fuentes vacías.
-- CA-05 (RF-03): Al enviar una consulta válida de fracciones mediante POST /preguntar en la interfaz web, devuelve HTTP 200 y la fuente "fracciones.md".
+- CA-05 (RF-03): Al enviar una consulta válida de fracciones mediante POST /consultar en la interfaz web, devuelve HTTP 200 y la fuente "fracciones.md".
 - CA-06 (RNF-01): Una consulta con curso 9 devuelve HTTP 422 y una prueba automatizada confirma 0 llamadas al motor.
 - CA-07 (RNF-02): Al ejecutar 2 consultas validas de fracciones, se obtienen 2 trace_id distintos y cada registro contiene fuentes, latencia_ms, modo y configuracion utilizada.
 - CA-08 (RNF-03): Dos consultas completas de fracciones por la interfaz local en modo simulado tardan menos de 1000 ms cada una.

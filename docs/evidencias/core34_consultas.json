@@ -1,0 +1,34 @@
+[
+  {
+    "consulta": 1,
+    "estado_http": 200,
+    "latencia_http_ms": 27.983,
+    "respuesta": {
+      "respuesta": "Multiplico o divido numerador y denominador por el mismo número distinto de cero. Por ejemplo, 2/3 y 4/6 son equivalentes. [1]",
+      "fuentes": [
+        "fracciones.md"
+      ],
+      "trace_id": "trace-6df6faf1bbda4bd5a22c517466c001f5",
+      "latencia_ms": 0.071,
+      "modo": "simulado",
+      "formato": "directo",
+      "uso": null
+    }
+  },
+  {
+    "consulta": 2,
+    "estado_http": 200,
+    "latencia_http_ms": 18.766,
+    "respuesta": {
+      "respuesta": "Multiplico o divido numerador y denominador por el mismo número distinto de cero. Por ejemplo, 2/3 y 4/6 son equivalentes. [1]",
+      "fuentes": [
+        "fracciones.md"
+      ],
+      "trace_id": "trace-2f3f46a949474c62b548a7213693b429",
+      "latencia_ms": 0.057,
+      "modo": "simulado",
+      "formato": "directo",
+      "uso": null
+    }
+  }
+]
